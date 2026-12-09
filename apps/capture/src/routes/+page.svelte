@@ -1,7 +1,7 @@
 <script>
     import { getCaptures } from "#lib/api.svelte.js";
     import { makeHTTPrequest, user } from "pebble-shared";
-    import { Background, Button, Title, Card, Input, toast } from "pebble-ui";
+    import { Background, Button, Title, Card, Input, toast, Modal } from "pebble-ui";
 
     const descriptions = [
         "Make a capture.",
@@ -10,7 +10,8 @@
     ];
 
     let captureInput = $state("");
-    let deleteModal = $state(false);
+    let deleteModalOpen = $state(false);
+    let captureToDelete = $state(null);
 
     let randomElement = descriptions[Math.floor(Math.random() * descriptions.length)];
     let description = $state(randomElement);
@@ -36,8 +37,8 @@
         };
     };
 
-    async function deleteCapture(capture){
-
+    async function deleteCapture(){
+        
     };
 
     async function copyText(capture){
@@ -47,7 +48,12 @@
         }catch(error){
             toast.error(`Failed to copy text: ${error}`)
         };
-    };  
+    }; 
+
+    function openDeleteModal(capture){
+        captureToDelete = capture;
+        deleteModalOpen = true;
+    };
 </script>
 
 <Background center={false}>
@@ -86,7 +92,7 @@
                         size="sm" 
                         variant="danger" 
                         icon="trash-outline"
-                        onclick={() => deleteCapture(capture)}
+                        onclick={() => (openDeleteModal(capture))}
                     >
                         Delete
                     </Button>
@@ -95,3 +101,19 @@
         {/each}
     </div>
 </Background>
+
+<Modal
+    bind:open={deleteModalOpen}
+    title="Delete Capture?"
+    subtitle="This cannot be undone."
+    size="md"
+>
+    {#snippet footer()}
+        <Button variant="ghost" onclick={() => (deleteModalOpen = false)}>
+            Cancel
+        </Button>
+        <Button variant="danger" onclick={() => deleteCapture()}>
+            Delete
+        </Button>
+    {/snippet}
+</Modal>
