@@ -38,7 +38,21 @@
     };
 
     async function deleteCapture(){
-        
+        try{
+            const data = await makeHTTPrequest({
+                method: "DELETE", body: {}, 
+                headers: {}, url: `captures/${captureToDelete.id}`
+            });
+
+            user.captures.splice(user.captures.indexOf(captureToDelete), 1);
+
+            toast.info("Deleted capture");
+        }catch(error){
+            toast.error(`Failed to delete capture: ${error}`);
+        }finally{
+            captureToDelete = null;
+            deleteModalOpen = false;
+        }
     };
 
     async function copyText(capture){
