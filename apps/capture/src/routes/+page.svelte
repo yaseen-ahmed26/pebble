@@ -1,17 +1,97 @@
 <script>
     import { user } from "pebble-shared";
-    import { Background, Button, Title } from "pebble-ui";
+    import { Background, Button, Title, Card, Input, toast } from "pebble-ui";
 
-    let descriptions = [
-        "View existing notes or create a new one.",
+    let testCaptures = $state([
+        {
+            body: "This is quite a long capture but it's fine.",
+            created_at: "23/11/26"
+        }
+    ]);
+
+    const descriptions = [
+        "Make a capture.",
         "Project Pebble",
-        "Make a note or something."
+        "Keep the capture short, or what's the point?"
     ];
 
+    let captureInput = $state("");
+    let deleteModal = $state(false);
+
     let randomElement = descriptions[Math.floor(Math.random() * descriptions.length)];
-    let description = $state(randomElement)
+    let description = $state(randomElement);
+
+    async function createCapture(){
+        if(captureInput === ""){
+            toast.info("Capture cannot be empty")
+            return;
+        };
+
+        testCaptures.push({
+            body: captureInput,
+            created_at: "24/11/26"
+        });
+
+        captureInput = "";
+        toast.success("Created capture!")
+    };
+
+    async function deleteCapture(capture){
+
+    };
+
+    async function copyText(capture){
+        try{
+            await navigator.clipboard.writeText(capture.body);
+            toast.info("Copied to clipboard!")
+        }catch(error){
+            toast.error(`Failed to copy text: ${error}`)
+        };
+    };  
 </script>
 
-<Background>
+<Background center={false}>
+    <div class="text-center" >
+        <Title text="Pebble Capture"/>
+        <p class="mt-2 text-neutral-400">{description}</p>
+    </div>
 
+    <div class="mx-auto mt-8 flex max-w-xl items-center gap-3">
+        <Input 
+            icon="pencil-outline" placeholder="Capture thoughts.." 
+            clearable={true} bind:value={captureInput}
+        />
+        <Button 
+            variant="default" icon="add-outline"
+            onclick={() => createCapture()}
+        >Add</Button>
+    </div>
+
+    <div class="mx-auto mt-8 flex max-w-3xl flex-col gap-4">
+        {#each testCaptures as capture, i}
+            <Card center={true} size="full" variant="ghost">
+                <p class="text-lg font-semibold text-white">{capture.body}</p>
+                <p class="text-xs text-neutral-400">Created: {capture.created_at}</p>
+
+                <div class="flex justify-center gap-3">
+                    <Button 
+                        size="sm" 
+                        variant="default" 
+                        icon="copy-outline"
+                        onclick={() => copyText(capture)}
+                    >
+                        Copy
+                    </Button>
+                    <Button 
+                        size="sm" 
+                        variant="danger" 
+                        icon="trash-outline"
+                        onclick={() => deleteCapture(capture)}
+                    >
+                        Delete
+                    </Button>
+                </div>
+            </Card>
+        {/each}
+    </div>
 </Background>
