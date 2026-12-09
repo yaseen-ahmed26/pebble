@@ -1,0 +1,8 @@
+{
+    "name": "pebble",
+    "private": true,
+    "scripts": {
+        "dev:notes": "pnpm --filter notes dev",
+        "build:all": "pnpm --filter './apps/*' build"
+    }
+}
