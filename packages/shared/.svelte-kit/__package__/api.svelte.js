@@ -1,5 +1,4 @@
 // @ts-nocheck
-import { dev } from "$app/env";
 import { error } from "@sveltejs/kit";
 
 const baseURL = import.meta.env.VITE_API_URL;
