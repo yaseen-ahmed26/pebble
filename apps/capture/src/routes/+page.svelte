@@ -91,7 +91,7 @@
         {#each user.captures as capture, i}
             <Card center={true} size="full" variant="ghost">
                 <p class="text-lg font-semibold text-white">{capture.body}</p>
-                <p class="text-xs text-neutral-400">Created: {capture.created_at}</p>
+                <p class="text-xs text-neutral-400">Created: {new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(capture.created_at))}</p>
 
                 <div class="flex justify-center gap-3">
                     <Button 
