@@ -3,6 +3,7 @@
     "private": true,
     "scripts": {
         "dev:notes": "pnpm --filter notes dev",
+        "dev:capture": "pnpm --filter capture dev",
         "build:all": "pnpm --filter './apps/*' build"
     }
 }
