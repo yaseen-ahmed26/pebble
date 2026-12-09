@@ -1,13 +1,7 @@
 <script>
-    import { user } from "pebble-shared";
+    import { getCaptures } from "#lib/api.svelte.js";
+    import { makeHTTPrequest, user } from "pebble-shared";
     import { Background, Button, Title, Card, Input, toast } from "pebble-ui";
-
-    let testCaptures = $state([
-        {
-            body: "This is quite a long capture but it's fine.",
-            created_at: "23/11/26"
-        }
-    ]);
 
     const descriptions = [
         "Make a capture.",
@@ -27,13 +21,19 @@
             return;
         };
 
-        testCaptures.push({
-            body: captureInput,
-            created_at: "24/11/26"
-        });
+        try{
+            const data = await makeHTTPrequest({
+                method: "POST", body: {body: captureInput}, 
+                headers: {"Content-Type": "application/json"}, url: "captures/"
+            });
 
-        captureInput = "";
-        toast.success("Created capture!")
+            user.captures.unshift(data);
+
+            captureInput = "";
+            toast.success("Created capture!");
+        }catch(error){
+            toast.error(`Failed to make capture: ${error}`);
+        };
     };
 
     async function deleteCapture(capture){
