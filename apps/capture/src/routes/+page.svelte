@@ -68,7 +68,7 @@
     </div>
 
     <div class="mx-auto mt-8 flex max-w-3xl flex-col gap-4">
-        {#each testCaptures as capture, i}
+        {#each user.captures as capture, i}
             <Card center={true} size="full" variant="ghost">
                 <p class="text-lg font-semibold text-white">{capture.body}</p>
                 <p class="text-xs text-neutral-400">Created: {capture.created_at}</p>
