@@ -1,19 +1,20 @@
 // @ts-nocheck
 import { makeHTTPrequest, user } from "pebble-shared";
 import { error } from "@sveltejs/kit";
+import { toast } from "pebble-ui";
 
-user.notes = [];
+user.captures = [];
 
-export async function getNotes(){
+export async function getCaptures(){
     try{
         const data = await makeHTTPrequest({
-            method: "GET", headers: {}, body: {}, url: "notes/"
+            method: "GET", headers: {}, body: {}, url: "captures/"
         });
 
-        user.notes = data;
+        user.captures = data;
 
-        console.log(data)
+        toast.success("Retrieved captures!");
     }catch(error){
-        console.log(error.message);
+        toast.error(`Fail to retrieve captures: ${error}`);
     };
 }

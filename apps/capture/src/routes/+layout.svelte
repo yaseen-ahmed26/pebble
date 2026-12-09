@@ -1,7 +1,7 @@
 <script>
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
-	import { getNotes } from '#lib/api.svelte.js';
+	import { getCaptures } from '#lib/api.svelte.js';
 	import { onMount } from 'svelte';
 	import { Toaster } from 'pebble-ui';
 	import { page } from '$app/state';
@@ -18,7 +18,7 @@
 		const hasInitialised = sessionStorage.getItem("app_initialized");
 
 		if(!hasInitialised){
-			
+			getCaptures();
 		};
 	});
 </script>
