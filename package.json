@@ -5,6 +5,7 @@
         "dev:notes": "pnpm --filter notes dev",
         "dev:capture": "pnpm --filter capture dev",
         "dev:home": "pnpm --filter home dev",
+        "build:packages": "pnpm --filter './packages/*' run prepare",
         "build:all": "pnpm --filter './apps/*' build"
     }
 }
