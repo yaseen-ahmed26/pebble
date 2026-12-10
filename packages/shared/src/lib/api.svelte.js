@@ -78,11 +78,13 @@ async function getNewRefresh(){
             credentials: "include"
         });
 
-        return response.ok;
+        if(response.status === 401){
+            throw new Error("Failed to authenticate");
+        }else{
+            return true;
+        }
     }catch(error){
-        console.error("Refresh request error: ", error);
-
-        return false;
+        throw error;
     }
 }
 
@@ -106,7 +108,9 @@ export async function automaticLogin(){
 
         const success = await getNewRefresh();
 
-        if(success) await getCurrentUser();
+        if(success){
+            await getCurrentUser();
+        };
     }catch(error){
         throw error;
     }finally{
@@ -115,7 +119,7 @@ export async function automaticLogin(){
 };
 
 export async function logOut(){
-    try{``
+    try{
         const response = await makeHTTPrequest({
             method: "POST", body: {}, headers: {}, url: "auth/logout"
         });
