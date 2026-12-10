@@ -1,6 +1,5 @@
 <script>
 	import './layout.css';
-	import { getNotes } from '#lib/api.svelte.js';
 	import { onMount } from 'svelte';
 	import { toast, Toaster } from 'pebble-ui';
 	import { page } from '$app/state';
@@ -18,17 +17,21 @@
     let pageTitle = $derived(titles[page.url.pathname]);
 
 	onMount(() => {
-		const hasInitialised = sessionStorage.getItem("app_initialized");
+		const loadUser = async () => {
+			const hasInitialised = sessionStorage.getItem("app_initialized");
 
-		if(!hasInitialised){
-			try{
-				automaticLogin();
+			if(!hasInitialised){
+				try{
+					await automaticLogin();
 
-				toast.success("Automatically logged in!")
-			}catch(error){
-				toast.show("Welcome! Log in or create an account!")
+					toast.success("Automatically logged in!")
+				}catch(error){
+					toast.info("Welcome! Log in or create an account!")
+				};
 			};
 		};
+
+		loadUser();
 	});
 </script>
 
