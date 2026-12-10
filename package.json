@@ -4,6 +4,7 @@
     "scripts": {
         "dev:notes": "pnpm --filter notes dev",
         "dev:capture": "pnpm --filter capture dev",
+        "dev:home": "pnpm --filter home dev",
         "build:all": "pnpm --filter './apps/*' build"
     }
 }
