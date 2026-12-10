@@ -30,6 +30,9 @@ export async function makeHTTPrequest(
     };
 
     const response = await fetch(`${baseURL}/${url}`, options)
+    const text = await response.text();
+
+    let data = text? JSON.parse(text) : null;
 
     if(!response.ok){
         if(response.status === 401 && !url.includes("login")){
@@ -66,9 +69,7 @@ export async function makeHTTPrequest(
         throw new Error(`(${response.status}) ${message}`);
     };
 
-    const text = await response.text();
-    
-    return text? JSON.parse(text) : null;
+    return data;
 };
 
 async function getNewRefresh(){
@@ -119,7 +120,7 @@ export async function automaticLogin(){
 };
 
 export async function logOut(){
-    try{``
+    try{
         const response = await makeHTTPrequest({
             method: "POST", body: {}, headers: {}, url: "auth/logout"
         });
