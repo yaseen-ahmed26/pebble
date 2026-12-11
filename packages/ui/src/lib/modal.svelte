@@ -49,7 +49,7 @@
             tabindex="-1"
             class="relative w-full rounded-2xl border border-purple-500/30 bg-neutral-900/90 p-6 shadow-[0_0_50px_rgba(168,85,247,0.25)] backdrop-blur-md sm:p-8 {sizes[size] ?? sizes.md}"
         >
-            <div class="absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-purple-400 to-transparent sm:inset-x-12"></div>
+            <div class="absolute inset-x-8 -top-px h-px bg-linear-to-r from-transparent via-purple-400 to-transparent sm:inset-x-12"></div>
 
             <button
                 type="button"
@@ -61,7 +61,7 @@
             </button>
 
             {#if title}
-                <h2 class="pr-8 bg-gradient-to-br from-white via-purple-100 to-purple-400 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent">
+                <h2 class="pr-8 bg-linear-to-br from-white via-purple-100 to-purple-400 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent">
                     {title}
                 </h2>
             {/if}

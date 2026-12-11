@@ -55,10 +55,10 @@
 <div
     class="relative mx-auto w-full rounded-2xl border p-6 sm:p-10 {activeVariant.box} {sizes[size] ?? sizes.md} {center ? 'text-center' : ''} {className}"
 >
-    <div class="absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent {activeVariant.line} to-transparent sm:inset-x-12"></div>
+    <div class="absolute inset-x-8 -top-px h-px bg-linear-to-r from-transparent {activeVariant.line} to-transparent sm:inset-x-12"></div>
 
     {#if title}
-        <h1 class="bg-gradient-to-br {activeVariant.title} bg-clip-text text-center font-extrabold tracking-tight text-transparent {titleSizes[titleSize] ?? titleSizes.lg}">
+        <h1 class="bg-linear-to-br {activeVariant.title} bg-clip-text text-center font-extrabold tracking-tight text-transparent {titleSizes[titleSize] ?? titleSizes.lg}">
             {title}
         </h1>
     {/if}
