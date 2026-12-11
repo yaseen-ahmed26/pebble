@@ -16,13 +16,14 @@
     let pageTitle = $derived(titles[page.url.pathname]);
 
 	onMount(async () => {
-		try{
-			await automaticLogin();
-			await getCaptures();
-		}catch(error){
-			window.location.replace(
-				"https://home.snowstrix.com"
-			)
+		if(import.meta.env.PROD){
+			try{
+				await automaticLogin();
+			}catch(error){
+				window.location.replace(
+					"https://home.snowstrix.com"
+				);
+			};
 		};
 	});
 </script>
@@ -33,11 +34,14 @@
 
 <Toaster/>
 
-
-{#if user.loading}
+{#if import.meta.env.PROD}
+	{#if user.loading}
     <Background>
 		<Title text="Loading"/>
 	</Background>
-{:else if user.success}
-    {@render children()}
+	{:else if user.success}
+		{@render children()}
+	{/if}
+{:else}
+	{@render children()}
 {/if}
