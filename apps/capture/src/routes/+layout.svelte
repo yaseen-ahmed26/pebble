@@ -3,8 +3,9 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { getCaptures } from '#lib/api.svelte.js';
 	import { onMount } from 'svelte';
-	import { Toaster } from 'pebble-ui';
+	import { Background, Toaster, Title } from 'pebble-ui';
 	import { page } from '$app/state';
+	import { user, automaticLogin } from 'pebble-shared';
 
 	let { children } = $props();
 
@@ -14,11 +15,19 @@
 
     let pageTitle = $derived(titles[page.url.pathname]);
 
-	onMount(() => {
-		const hasInitialised = sessionStorage.getItem("app_initialized");
+	onMount(async () => {
+		try{
+			const hasInitialised = sessionStorage.getItem("app_initialized");
 
-		if(!hasInitialised){
-			getCaptures();
+			if(!hasInitialised){
+				await automaticLogin();
+
+				await getCaptures();
+			};
+		}catch(error){
+			window.location.replace(
+				"https://home.snowstrix.com"
+			)
 		};
 	});
 </script>
@@ -28,4 +37,12 @@
 </svelte:head>
 
 <Toaster/>
-{@render children()}
+
+
+{#if user.loading}
+    <Background>
+		<Title text="Loading"/>
+	</Background>
+{:else if user.success}
+    {@render children()}
+{/if}
