@@ -16,22 +16,14 @@
 
     let pageTitle = $derived(titles[page.url.pathname]);
 
-	onMount(() => {
-		const loadUser = async () => {
-			const hasInitialised = sessionStorage.getItem("app_initialized");
+	onMount(async () => {
+		try{
+			await automaticLogin();
 
-			if(!hasInitialised){
-				try{
-					await automaticLogin();
-
-					toast.success("Automatically logged in!")
-				}catch(error){
-					toast.info("Welcome! Log in or create an account!")
-				};
-			};
+			toast.success("Automatically logged in!")
+		}catch(error){
+			toast.info("Welcome! Log in or create an account!")
 		};
-
-		loadUser();
 	});
 </script>
 

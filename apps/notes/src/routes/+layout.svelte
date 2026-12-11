@@ -17,13 +17,8 @@
 
 	onMount(async () => {
 		try{
-			const hasInitialised = sessionStorage.getItem("app_initialized");
-
-			if(!hasInitialised){
-				await automaticLogin();
-
-				await getNotes();
-			};
+			await automaticLogin();
+			await getNotes();
 		}catch(error){
 			window.location.replace(
 				"https://home.snowstrix.com"
