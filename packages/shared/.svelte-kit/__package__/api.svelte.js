@@ -35,7 +35,7 @@ export async function makeHTTPrequest(
     let data = text? JSON.parse(text) : null;
 
     if(!response.ok){
-        if(response.status === 401 && !url.includes("login")){
+        if(response.status === 401 && !url.includes("login") && !url.includes("logout")){
             if(retried){
                 logOut();
                 throw new Error("session expired");
@@ -107,13 +107,7 @@ export async function automaticLogin(){
     try{
         user.loading = true;
 
-        const success = await getNewRefresh();
-
-        if(success){
-            await getCurrentUser();
-        };
-    }catch(error){
-        throw error;
+        await getCurrentUser();
     }finally{
         user.loading = false;
     };
