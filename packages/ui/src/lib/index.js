@@ -9,5 +9,6 @@ export {default as Dropdown} from "./dropdown.svelte";
 export {default as Toaster} from "./toaster.svelte";
 export {default as Title} from "./title.svelte";
 export {default as PageHeader} from "./page_header.svelte";
+export {default as Container} from "./container.svelte";
 
 export {toast} from "./toast.svelte.js"
