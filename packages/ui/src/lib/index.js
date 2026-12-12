@@ -16,5 +16,6 @@ export {default as Grid} from "./grid.svelte";
 export {default as Text} from "./text.svelte";
 export {default as Row} from "./row.svelte";
 export {default as Divider} from "./divider.svelte";
+export {default as Section} from "./section.svelte";
 
 export {toast} from "./toast.svelte.js"
