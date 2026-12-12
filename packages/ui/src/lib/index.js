@@ -24,5 +24,6 @@ export {default as ListItem} from "./list_item.svelte";
 export {default as Timestamp} from "./timestamp.svelte";
 export {default as Multiselect} from "./multiselect.svelte";
 export {default as Icon} from "./icon.svelte";
+export {default as Slider} from "./slider.svelte";
 
 export {toast} from "./toast.svelte.js"
