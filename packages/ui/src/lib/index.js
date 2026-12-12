@@ -19,5 +19,9 @@ export {default as Divider} from "./divider.svelte";
 export {default as Section} from "./section.svelte";
 export {default as Tabs} from "./tabs.svelte";
 export {default as Expandable} from "./expandable.svelte";
+export {default as Carousel} from "./carousel.svelte";
+export {default as ListItem} from "./list_item.svelte";
+export {default as Timestamp} from "./timestamp.svelte";
+export {default as Multiselect} from "./multiselect.svelte";
 
 export {toast} from "./toast.svelte.js"
