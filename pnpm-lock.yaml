@@ -6,7 +6,11 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    dependencies:
+      simple-icons:
+        specifier: ^16.40.0
+        version: 16.40.0
 
   apps/capture:
     dependencies:
