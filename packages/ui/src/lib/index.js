@@ -15,5 +15,6 @@ export {default as Badge} from "./badge.svelte";
 export {default as Grid} from "./grid.svelte";
 export {default as Text} from "./text.svelte";
 export {default as Row} from "./row.svelte";
+export {default as Divider} from "./divider.svelte";
 
 export {toast} from "./toast.svelte.js"
