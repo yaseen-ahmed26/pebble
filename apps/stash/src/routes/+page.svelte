@@ -8,6 +8,9 @@
     import {
         siYoutube, siReddit
     } from "simple-icons";
+    import {
+        pickDescription, appDescriptions
+    } from "pebble-shared"
 
     let addModalOpen = $state(false);
     let pickModalOpen = $state(false);
@@ -20,10 +23,6 @@
 
     let minutesFree = $state(0);
     let chosenStash = $state({});
-
-    const descriptions = [
-        "Project Pebble", "Save something useful for once."
-    ];
 
     const items = [
         {title: "Video 1",  body: "https://youtube.com", type: "video", brand: "youtube", created_at: "2026-12-12 12:29:40.691145+00:00"},
@@ -68,7 +67,10 @@
     <Header items={nav} />
 
     <Stack gap="xl">
-        <PageHeader title="Pebble Stash" description={description}/>
+        <PageHeader 
+            title="Pebble Stash" 
+            description={pickDescription(appDescriptions.stash)}
+        />
 
         <Container>
             <Stack>

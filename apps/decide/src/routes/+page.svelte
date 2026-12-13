@@ -5,10 +5,10 @@
         Expandable, Button, Grid, ScrollArea, Badge,
         Header, Slider
     } from "pebble-ui"
+    import {
+        appDescriptions, pickDescription
+    } from "pebble-shared"
 
-    const descriptions = [
-        "Project Pebble", "What's it gonna be, A or B?"
-    ];
     const Actions = Object.freeze({
         EDIT_TITLE: 0,
         ADD_POINT: 1,
@@ -44,8 +44,6 @@
             {title: "F", body: "Something"}
         ]
     })
-
-    let description = $state(descriptions[Math.floor(Math.random() * descriptions.length)]);
     
     async function executeAction(){
         if(chosenAction === Actions.EDIT_TITLE){
@@ -76,7 +74,7 @@
     <Stack align="center" gap="xl">
         <PageHeader
             title="Pebble Decide"
-            description={description}
+            description={pickDescription(appDescriptions.decide)}
         />
         <Grid columns={2} gap="lg" class="max-w-4xl">
             <Card 
