@@ -1,20 +1,14 @@
 <script>
     import { getCaptures } from "#lib/api.svelte.js";
-    import { makeHTTPrequest, user } from "pebble-shared";
-    import { Background, Button, Title, Card, Input, toast, Modal } from "pebble-ui";
-
-    const descriptions = [
-        "Make a capture.",
-        "Project Pebble",
-        "Keep the capture short, or what's the point?"
-    ];
+    import { makeHTTPrequest, user, appDescriptions, pickDescription } from "pebble-shared";
+    import { 
+        Background, Button, Title, Card, Input, Timestamp, Text,
+        toast, Modal, Stack, Row, PageHeader, Container
+    } from "pebble-ui";
 
     let captureInput = $state("");
     let deleteModalOpen = $state(false);
     let captureToDelete = $state(null);
-
-    let randomElement = descriptions[Math.floor(Math.random() * descriptions.length)];
-    let description = $state(randomElement);
 
     async function createCapture(){
         if(captureInput === ""){
@@ -71,49 +65,64 @@
 </script>
 
 <Background center={false}>
-    <div class="text-center" >
-        <Title text="Pebble Capture"/>
-        <p class="mt-2 text-neutral-400">{description}</p>
-    </div>
-
-    <div class="mx-auto mt-8 flex max-w-xl items-center gap-3">
-        <Input 
-            icon="pencil-outline" placeholder="Capture thoughts.." 
-            clearable={true} bind:value={captureInput}
+    <Stack gap="xl">
+        <PageHeader
+            title="Pebble Capture"
+            description={pickDescription(appDescriptions.capture)}
         />
-        <Button 
-            variant="default" icon="add-outline"
-            onclick={() => createCapture()}
-        >Add</Button>
-    </div>
-
-    <div class="mx-auto mt-8 flex max-w-3xl flex-col gap-4">
-        {#each user.captures as capture, i}
-            <Card center={true} size="full" variant="ghost">
-                <p class="text-lg font-semibold text-white">{capture.body}</p>
-                <p class="text-xs text-neutral-400">Created: {new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(capture.created_at))}</p>
-
-                <div class="flex justify-center gap-3">
-                    <Button 
-                        size="sm" 
-                        variant="default" 
-                        icon="copy-outline"
-                        onclick={() => copyText(capture)}
-                    >
-                        Copy
+        <Container size="md">
+            <Stack gap="sm">
+                <Input
+                    bind:value={captureInput}
+                    icon="pencil-outline"
+                    placeholder="Capture thoughts..."
+                    clearable={true}
+                />
+                <Row justify="center" full={true} gap="sm">
+                    <Button icon="build-outline" onclick={() => {}}>
+                        Application
                     </Button>
-                    <Button 
-                        size="sm" 
-                        variant="danger" 
-                        icon="trash-outline"
-                        onclick={() => (openDeleteModal(capture))}
-                    >
-                        Delete
+                    <Button icon="add-outline" onclick={() => {createCapture()}}>
+                        Add Capture
                     </Button>
-                </div>
-            </Card>
-        {/each}
-    </div>
+                </Row>
+            </Stack>
+        </Container>
+        <Container>
+            {#each user.captures as capture, i}
+                <Card center={true} size="md" variant="ghost">
+                    <Stack align="center">
+                        <Text text={capture.body} align="center"/>
+                        <Timestamp 
+                            size="xs" 
+                            format="full" 
+                            icon="time-outline" 
+                            date={capture.created_at} 
+                        />
+                    </Stack>
+
+                    <Row full={false} justify="center">
+                        <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            icon="copy-outline"
+                            onclick={() => copyText(capture)}
+                        >
+                            Copy
+                        </Button>
+                        <Button 
+                            size="sm" 
+                            variant="danger" 
+                            icon="trash-outline"
+                            onclick={() => (openDeleteModal(capture))}
+                        >
+                            Delete
+                        </Button>
+                    </Row>
+                </Card>
+            {/each}
+        </Container>
+    </Stack>
 </Background>
 
 <Modal
