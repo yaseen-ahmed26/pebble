@@ -16,5 +16,8 @@ export const appDescriptions = {
     ],
     decide: [
         "Project Pebble", "What's it gonna be, A or B?"
+    ],
+    now: [
+        "Right now. Right NOW!", "Project Pebble"
     ]
 };
