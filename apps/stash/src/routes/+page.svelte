@@ -39,8 +39,6 @@
         {label: "Add", onclick: () => addModalOpen = true, icon: "add-outline"}
     ];
 
-    let description = $state(descriptions[Math.floor(Math.random() * descriptions.length)])    
-
     async function addStash(){
         addModalOpen = false;
     };
