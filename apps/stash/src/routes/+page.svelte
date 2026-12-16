@@ -3,7 +3,7 @@
         Background, PageHeader, Container, Icon,
         ListItem, Stack, Timestamp, Badge, Button, 
         Header, Slider, Modal, Input, Card, Text,
-        Link, Row, IconButton, Grid
+        Link, Row, IconButton, Grid, Dropdown
     } from "pebble-ui";
     import {
         siYoutube, siReddit
@@ -11,6 +11,11 @@
     import {
         pickDescription, appDescriptions
     } from "pebble-shared"
+
+    const OrderBy = Object.freeze({
+        ASCENDING: "Ascending",
+        DESCENDING: "Descending"
+    })
 
     let addModalOpen = $state(false);
     let pickModalOpen = $state(false);
@@ -22,6 +27,9 @@
     let newStashLength = $state(0);
 
     let minutesFree = $state(0);
+    let orderBy = $state(OrderBy.ASCENDING);
+    let amount = $state(1);
+
     let chosenStash = $state({});
 
     const items = [
@@ -191,6 +199,19 @@
         suffix="m"
         icon="time-outline"
         variant="gradient"
+    />
+    <Slider
+        bind:value={amount}
+        max={3}
+        label="Amount"
+        icon="layers-outline"
+        variant="gradient"
+    />
+
+    <Dropdown
+        bind:value={orderBy}
+        label="Order By (date)"
+        options={[OrderBy.ASCENDING, OrderBy.DESCENDING]}
     />
 
     {#snippet footer()}
