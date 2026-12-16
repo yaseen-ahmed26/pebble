@@ -99,9 +99,11 @@
                         {#snippet trailing()}
                             <Stack gap="sm">
                                 <Row gap="sm" justify="end" stackOnMobile={false}>
-                                    <Badge>
-                                        <Icon logo={icons[item.brand] ?? siReddit} color="white" size="sm"/>
-                                    </Badge>
+                                    {#if item.brand}
+                                        <Badge>
+                                            <Icon logo={icons[item.brand] ?? siReddit} color="white" size="sm"/>
+                                        </Badge>
+                                    {/if}
                                     <Badge>
                                         {item.type}
                                     </Badge>
