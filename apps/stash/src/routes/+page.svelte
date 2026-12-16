@@ -3,7 +3,10 @@
         Background, PageHeader, Container, Icon,
         ListItem, Stack, Timestamp, Badge, Button, 
         Header, Slider, Modal, Input, Card, Text,
-        Link
+        Link,
+
+        Row
+
     } from "pebble-ui";
     import {
         siYoutube, siReddit
@@ -28,7 +31,7 @@
         {title: "Video 1",  body: "https://youtube.com", type: "video", brand: "youtube", created_at: "2026-12-12 12:29:40.691145+00:00"},
         {title: "Website 1", body: "https://paydaythegame.com", type: "website", brand: "twitter", created_at: "2026-12-12 11:47:40.691145+00:00"},
         {title: "Post 1", body: "https://reddit.com", type: "reddit", brand: "reddit", created_at: "2026-12-12 08:28:40.691145+00:00"},
-        {title: "Video 2", body: "Some text here", type: "video", brand: "youtube", created_at: "2026-11-11 07:34:40.691145+00:00"}
+        {title: "Video 2", body: "Some text here", type: "video", created_at: "2026-11-11 07:34:40.691145+00:00"}
     ];
     const icons = {
         youtube: siYoutube,
@@ -94,19 +97,25 @@
                         {/if}
 
                         {#snippet trailing()}
-                            <Timestamp date={item.created_at}/>
-                            <Badge>
-                                {item.type}
-                            </Badge>
-                            <Badge>
-                                <Icon logo={icons[item.brand] ?? siReddit} color="white" size="sm"/>
-                            </Badge>
-                            <Button variant="ghost" icon="copy-outline" size="sm" onclick={copyText}>
-                                Copy
-                            </Button>
-                            <Button variant="danger" icon="trash-outline" size="sm" onclick={deleteStash}>
-                                Delete
-                            </Button>
+                            <Stack gap="sm">
+                                <Row gap="sm" justify="end" stackOnMobile={false}>
+                                    <Badge>
+                                        <Icon logo={icons[item.brand] ?? siReddit} color="white" size="sm"/>
+                                    </Badge>
+                                    <Badge>
+                                        {item.type}
+                                    </Badge>
+                                    <Timestamp date={item.created_at}/>
+                                </Row>
+                                <Row gap="sm" justify="end">
+                                    <Button variant="ghost" icon="copy-outline" size="sm" onclick={copyText}>
+                                        Copy
+                                    </Button>
+                                    <Button variant="danger" icon="trash-outline" size="sm" onclick={deleteStash}>
+                                        Delete
+                                    </Button>
+                                </Row>
+                            </Stack>
                         {/snippet}
                     </ListItem>
                 {/each}
