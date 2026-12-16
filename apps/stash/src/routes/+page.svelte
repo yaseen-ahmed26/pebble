@@ -3,7 +3,7 @@
         Background, PageHeader, Container, Icon,
         ListItem, Stack, Timestamp, Badge, Button, 
         Header, Slider, Modal, Input, Card, Text,
-        Link, Row, IconButton
+        Link, Row, IconButton, Grid
     } from "pebble-ui";
     import {
         siYoutube, siReddit
@@ -70,13 +70,13 @@
             description={pickDescription(appDescriptions.stash)}
         />
 
-        <Container>
-            <Stack>
-                {#each items as item}
-                    <ListItem 
-                        title={item.title} 
-                        variant="glass"
-                    >
+        <Grid>
+            {#each items as item}
+                <ListItem 
+                    title={item.title} 
+                    variant="glass"
+                >
+                    <Stack>
                         {#if item.body.startsWith("http")}
                             <Link
                                 href={item.body}
@@ -92,38 +92,40 @@
                                 size="sm"
                             />
                         {/if}
-
-                        {#snippet trailing()}
-                            <Stack gap="sm">
-                                <Row gap="sm" justify="end" stackOnMobile={false}>
-                                    {#if item.brand}
-                                        <Badge>
-                                            <Icon logo={icons[item.brand] ?? siReddit} color="white" size="sm"/>
-                                        </Badge>
-                                    {/if}
+                        <Stack gap="xs">
+                            <p></p>
+                        
+                            <Row gap="sm" stackOnMobile={false}>
+                                {#if item.brand}
                                     <Badge>
-                                        {item.type}
+                                        <Icon logo={icons[item.brand] ?? siReddit} color="white" size="sm"/>
                                     </Badge>
-                                    <Timestamp date={item.created_at}/>
-                                </Row>
-                                <Row gap="sm" justify="end" stackOnMobile={false}>                                        
-                                    <IconButton
-                                        icon="copy-outline"
-                                        variant="purple"
-                                        onclick={copyText}
-                                    />
-                                    <IconButton
-                                        icon="trash-outline"
-                                        variant="danger"
-                                        onclick={deleteStash}
-                                    />
-                                </Row>
-                            </Stack>
-                        {/snippet}
-                    </ListItem>
-                {/each}
-            </Stack>
-        </Container>
+                                {/if}
+                                <Badge>
+                                    {item.type}
+                                </Badge>
+                                <Timestamp date={item.created_at}/>
+                            </Row>  
+                        </Stack>  
+                    </Stack>
+
+                    {#snippet trailing()}
+                        <Stack gap="sm">
+                            <IconButton
+                                icon="copy-outline"
+                                variant="purple"
+                                onclick={copyText}
+                            />
+                            <IconButton
+                                icon="trash-outline"
+                                variant="danger"
+                                onclick={deleteStash}
+                            />
+                        </Stack>
+                    {/snippet}
+                </ListItem>
+            {/each}
+        </Grid>
     </Stack>
 </Background>
 
