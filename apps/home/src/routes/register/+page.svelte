@@ -1,7 +1,7 @@
 <script>
     import { makeHTTPrequest, getCurrentUser } from "pebble-shared"
     import { goto } from "$app/navigation";
-    import { Background, Header, Card, Input, Button, toast } from "pebble-ui";
+    import { Background, Header, Card, Input, Button, toast, Link, Text } from "pebble-ui";
 
     const nav = [
         { label: "Options", href: "/", icon: "home-outline" }
@@ -101,11 +101,9 @@
             </Button>
         </form>
 
-        <p class="mt-2 text-center text-sm text-neutral-400">
-            Already have an account?
-            <a href="/login" class="font-medium text-purple-300 transition-colors hover:text-white hover:underline">
-                Log in
-            </a>
-        </p>
+        <Text variant="muted" align="center" size="sm">
+            Already have an account? 
+            <Link size="sm" href="/login">Log in here</Link>
+        </Text>
     </Card>
 </Background>
