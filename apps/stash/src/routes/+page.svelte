@@ -114,7 +114,7 @@
                                     </Badge>
                                 {/if}
                                 <Badge>
-                                    {item.type}
+                                    {item.tag}
                                 </Badge>
                                 <Timestamp date={item.created_at}/>
                             </Row>  
