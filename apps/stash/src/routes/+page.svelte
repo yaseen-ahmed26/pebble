@@ -9,8 +9,9 @@
         siYoutube, siReddit
     } from "simple-icons";
     import {
-        pickDescription, appDescriptions
+        pickDescription, appDescriptions, user
     } from "pebble-shared"
+    import { addStash } from "#lib/api.svelte.js"
 
     const OrderBy = Object.freeze({
         ASCENDING: "Ascending",
@@ -32,12 +33,6 @@
 
     let chosenStash = $state({});
 
-    const items = [
-        {title: "Video 1",  body: "https://youtube.com", type: "video", brand: "youtube", created_at: "2026-12-12 12:29:40.691145+00:00"},
-        {title: "Website 1", body: "https://paydaythegame.com", type: "website", brand: "twitter", created_at: "2026-12-12 11:47:40.691145+00:00"},
-        {title: "Post 1", body: "https://reddit.com", type: "reddit", brand: "reddit", created_at: "2026-12-12 08:28:40.691145+00:00"},
-        {title: "Video 2", body: "Some text here", type: "video", created_at: "2026-11-11 07:34:40.691145+00:00"}
-    ];
     const icons = {
         youtube: siYoutube,
         reddit: siReddit
@@ -47,8 +42,17 @@
         {label: "Add", onclick: () => addModalOpen = true, icon: "add-outline"}
     ];
 
-    async function addStash(){
+    async function makeAddRequest(){
         addModalOpen = false;
+
+        await addStash(
+            newStashTitle, newStashBody, newStashTag, newStashLength
+        );
+
+        newStashTitle = "";
+        newStashBody = "";
+        newStashTag = "";
+        newStashLength = 0;
     };
 
     async function copyText(){
@@ -79,7 +83,7 @@
         />
 
         <Grid>
-            {#each items as item}
+            {#each user.stashes as item}
                 <ListItem 
                     title={item.title} 
                     variant="glass"
@@ -180,7 +184,7 @@
         <Button variant="ghost" onclick={() => (addModalOpen = false)}>
             Cancel
         </Button>
-        <Button variant="default" onclick={() => addStash()}>
+        <Button variant="default" onclick={() => makeAddRequest()}>
             Add
         </Button>
     {/snippet}

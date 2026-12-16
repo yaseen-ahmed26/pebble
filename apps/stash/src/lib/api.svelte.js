@@ -18,4 +18,26 @@ export async function getStashes(){
     }catch(error){
         toast.error(`Fail to retrieve stashes: ${error}`);
     };
-}
+};
+
+export async function addStash(title, body, tag, length){
+    let requestBody = {
+        title: title,
+        body: body,
+        tag: tag,
+        estimated_time: length
+    };
+
+    try{
+        const data = await makeHTTPrequest({
+            method: "POST", body: requestBody,
+            headers: {"Content-Type": "application/json"}, url: "stashes"
+        });
+
+        user.stashes.push(data);
+
+        toast.success(`Saved Stash '${title}'!`);
+    }catch(error){
+        toast.error(`Couldn't save Stash: ${error}`)
+    }
+};
