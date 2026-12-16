@@ -41,3 +41,21 @@ export async function addStash(title, body, tag, length){
         toast.error(`Couldn't save Stash: ${error}`)
     }
 };
+
+export async function deleteStash(title, stash_id){
+    try{
+        const data = await makeHTTPrequest({
+            method: "DELETE", body: {},
+            headers: {}, url: `stashes/${stash_id}`
+        });
+
+        let stash = user.stashes.find((e) => {
+            return e.id === stash_id
+        });
+        user.stashes.splice(user.stashes.indexOf(stash), 1);
+
+        toast.info(`Deleted Stash '${title}'`);
+    }catch(error){
+        toast.error(`Couldn't delete Stash: ${error}`)
+    }
+}

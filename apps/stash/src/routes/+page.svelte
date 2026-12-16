@@ -11,7 +11,7 @@
     import {
         pickDescription, appDescriptions, user
     } from "pebble-shared"
-    import { addStash } from "#lib/api.svelte.js"
+    import { addStash, deleteStash } from "#lib/api.svelte.js"
 
     const OrderBy = Object.freeze({
         ASCENDING: "Ascending",
@@ -58,8 +58,10 @@
     async function copyText(){
 
     };
-    async function deleteStash(){
-
+    async function makeDeleteRequest(title, id){
+        await deleteStash(
+            title, id
+        );
     };
 
     async function pickStash(){
@@ -131,7 +133,7 @@
                             <IconButton
                                 icon="trash-outline"
                                 variant="danger"
-                                onclick={deleteStash}
+                                onclick={() => {makeDeleteRequest(item.title, item.id)}}
                             />
                         </Stack>
                     {/snippet}
