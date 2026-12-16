@@ -59,3 +59,20 @@ export async function deleteStash(title, stash_id){
         toast.error(`Couldn't delete Stash: ${error}`)
     }
 }
+
+export async function pickStash(limit, time, order){
+    console.log(time) 
+    console.log(limit)
+    try{
+        const data = await makeHTTPrequest({
+            method: "GET", body: {}, headers: {},
+            url: `stashes/pick?limit=${limit}&time=${time}&order=${order}`
+        });
+
+        return {data: data, success: true};
+    }catch(error){
+        toast.error(`Unable to pick any Stashes: ${error}`);
+
+        return {data: {}, success: false};
+    }
+}

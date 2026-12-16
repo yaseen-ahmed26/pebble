@@ -11,7 +11,7 @@
     import {
         pickDescription, appDescriptions, user
     } from "pebble-shared"
-    import { addStash, deleteStash } from "#lib/api.svelte.js"
+    import { addStash, deleteStash, pickStash } from "#lib/api.svelte.js"
 
     const OrderBy = Object.freeze({
         ASCENDING: "Ascending",
@@ -31,7 +31,7 @@
     let orderBy = $state(OrderBy.ASCENDING);
     let amount = $state(1);
 
-    let chosenStash = $state({});
+    let chosenStashes = $state([]);
 
     const icons = {
         youtube: siYoutube,
@@ -64,12 +64,14 @@
         );
     };
 
-    async function pickStash(){
-        chosenStash = {
-            title: "YouTube",
-            body: "Watch The Game Awards",
-            brand: "youtube"
-        };
+    async function makePickRequest(){
+        let newOrder = orderBy === OrderBy.ASCENDING? "asc" : "desc"
+        
+        const {data, success} = await pickStash(
+            amount, minutesFree, newOrder
+        );
+
+        chosenStashes = data;
 
         chosenModalOpen = true;
     };
@@ -226,7 +228,7 @@
         </Button>
         <Button variant="default" onclick={() => {
             pickModalOpen = false;
-            setTimeout(pickStash, 500)
+            setTimeout(makePickRequest, 500)
         }}>
             Pick
         </Button>
@@ -238,19 +240,15 @@
     title="A Stash has been chosen!"
     size="md"
 >
-    <Card
-        title={chosenStash.title}
-        subtitle={chosenStash.body}
-    />
+    {#each chosenStashes as stash}
+        <Card
+            title={stash.title}
+            subtitle={stash.body}
+        />
+    {/each}
 
     {#snippet footer()}
-        {#if icons[chosenStash.brand]}
-            <Badge>
-                <Icon logo={icons[chosenStash.brand]} color="white" size="sm"/>
-            </Badge>
-        {/if}    
-        
-        <Button variant="default" onclick={() => (copyText(chosenStash.body))}>
+        <Button variant="default">
             Copy
         </Button>
         <Button variant="primary" onclick={() => chosenModalOpen = false}>
