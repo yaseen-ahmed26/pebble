@@ -202,6 +202,7 @@
 >
     <Slider
         bind:value={minutesFree}
+        min={1}
         max={60}
         label="Minutes Available"
         suffix="m"
@@ -210,6 +211,7 @@
     />
     <Slider
         bind:value={amount}
+        min={1}
         max={3}
         label="Amount"
         icon="layers-outline"
