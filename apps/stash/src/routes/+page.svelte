@@ -3,7 +3,7 @@
         Background, PageHeader, Container, Icon,
         ListItem, Stack, Timestamp, Badge, Button, 
         Header, Slider, Modal, Input, Card, Text,
-        Link, Row, IconButton, Grid, Dropdown
+        Link, Row, IconButton, Grid, Dropdown, ScrollArea
     } from "pebble-ui";
     import {
         siYoutube, siReddit
@@ -27,7 +27,7 @@
     let newStashTag = $state("");
     let newStashLength = $state(0);
 
-    let minutesFree = $state(0);
+    let minutesFree = $state(20);
     let orderBy = $state(OrderBy.ASCENDING);
     let amount = $state(1);
 
@@ -237,20 +237,43 @@
 
 <Modal
     bind:open={chosenModalOpen}
-    title="A Stash has been chosen!"
+    title={chosenStashes.length === 1? "A Stash chosen!" : "Stashes chosen!"}
     size="md"
 >
-    {#each chosenStashes as stash}
-        <Card
-            title={stash.title}
-            subtitle={stash.body}
-        />
-    {/each}
+    <ScrollArea>
+        <Stack gap="sm">
+            {#each chosenStashes as stash}
+                <Card
+                    title={stash.title}
+                >
+                    <Row justify="center">
+                        {#if stash.body.startsWith("http")}
+                            <Link
+                                href={stash.body}
+                                external={true}
+                                text={stash.body}
+                                variant="muted"
+                                size="sm"
+                            />
+                        {:else}
+                            <Text 
+                                text={stash.body}
+                                variant="purple"
+                                size="sm"
+                            />
+                        {/if}
+                    </Row>
+
+                    <Row justify="center" stackOnMobile={false}>
+                        <Timestamp date={stash.created_at}/>
+                        <Badge icon="pricetag-outline">{stash.tag}</Badge>
+                    </Row>
+                </Card>
+            {/each}
+        </Stack>
+    </ScrollArea>
 
     {#snippet footer()}
-        <Button variant="default">
-            Copy
-        </Button>
         <Button variant="primary" onclick={() => chosenModalOpen = false}>
             Close
         </Button>
