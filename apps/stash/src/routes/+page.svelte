@@ -3,10 +3,7 @@
         Background, PageHeader, Container, Icon,
         ListItem, Stack, Timestamp, Badge, Button, 
         Header, Slider, Modal, Input, Card, Text,
-        Link,
-
-        Row
-
+        Link, Row, IconButton
     } from "pebble-ui";
     import {
         siYoutube, siReddit
@@ -109,13 +106,17 @@
                                     </Badge>
                                     <Timestamp date={item.created_at}/>
                                 </Row>
-                                <Row gap="sm" justify="end">
-                                    <Button variant="ghost" icon="copy-outline" size="sm" onclick={copyText}>
-                                        Copy
-                                    </Button>
-                                    <Button variant="danger" icon="trash-outline" size="sm" onclick={deleteStash}>
-                                        Delete
-                                    </Button>
+                                <Row gap="sm" justify="end" stackOnMobile={false}>                                        
+                                    <IconButton
+                                        icon="copy-outline"
+                                        variant="purple"
+                                        onclick={copyText}
+                                    />
+                                    <IconButton
+                                        icon="trash-outline"
+                                        variant="danger"
+                                        onclick={deleteStash}
+                                    />
                                 </Row>
                             </Stack>
                         {/snippet}
