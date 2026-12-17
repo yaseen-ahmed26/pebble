@@ -14,7 +14,7 @@ export function pickDescription(descriptions = appDescriptions.none){
 
 export async function copyTextToClipboard(text){
     try{
-        await navigator.clipboard.writeText(text.body);
+        await navigator.clipboard.writeText(text);
         toastytoast?.success("Copy to clipboard!");
     }catch(error){
         toastytoast?.error(`Failed to copy text (${error})`);
