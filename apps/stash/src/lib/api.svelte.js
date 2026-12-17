@@ -1,6 +1,6 @@
 // @ts-nocheck
 // @ts-nocheck
-import { makeHTTPrequest, user } from "pebble-shared";
+import { makeHTTPrequest, user, headerPresets, requestPresets } from "pebble-shared";
 import { error } from "@sveltejs/kit";
 import { toast } from "pebble-ui";
 
@@ -9,7 +9,10 @@ user.stashes = [];
 export async function getStashes(){
     try{
         const data = await makeHTTPrequest({
-            method: "GET", headers: {}, body: {}, url: "stashes/"
+            method: requestPresets.get, 
+            headers: {}, 
+            body: {}, 
+            url: "stashes/"
         });
 
         user.stashes = data;
@@ -30,8 +33,10 @@ export async function addStash(title, body, tag, length){
 
     try{
         const data = await makeHTTPrequest({
-            method: "POST", body: requestBody,
-            headers: {"Content-Type": "application/json"}, url: "stashes"
+            method: requestPresets.post, 
+            body: requestBody,
+            headers: headerPresets.contentJSON, 
+            url: "stashes"
         });
 
         user.stashes.push(data);
@@ -45,7 +50,7 @@ export async function addStash(title, body, tag, length){
 export async function deleteStash(title, stash_id){
     try{
         const data = await makeHTTPrequest({
-            method: "DELETE", body: {},
+            method: requestPresets.delete, body: {},
             headers: {}, url: `stashes/${stash_id}`
         });
 
@@ -65,7 +70,7 @@ export async function pickStash(limit, time, order){
     console.log(limit)
     try{
         const data = await makeHTTPrequest({
-            method: "GET", body: {}, headers: {},
+            method: requestPresets.get, body: {}, headers: {},
             url: `stashes/pick?limit=${limit}&time=${time}&order=${order}`
         });
 
