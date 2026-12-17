@@ -21,3 +21,12 @@ export const appDescriptions = {
         "Right now. Right NOW!", "Project Pebble"
     ]
 };
+
+export const headerPresets = {
+    contentJSON: {
+        "Content-Type": "application/json"
+    },
+    contentForm: {
+        "Content-Type": "application/x-www-form-urlencoded"
+    }
+}
