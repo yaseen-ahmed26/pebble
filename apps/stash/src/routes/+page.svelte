@@ -3,7 +3,10 @@
         Background, PageHeader, Container, Icon,
         ListItem, Stack, Timestamp, Badge, Button, 
         Header, Slider, Modal, Input, Card, Text,
-        Link, Row, IconButton, Grid, Dropdown, ScrollArea
+        Link, Row, IconButton, Grid, Dropdown, ScrollArea,
+
+        toast
+
     } from "pebble-ui";
     import {
         siYoutube, siReddit
@@ -71,6 +74,11 @@
             amount, minutesFree, newOrder
         );
 
+        if(Object.keys(data).length === 0){
+            toast.error("No suitable Stashes found.")
+            return;
+        };
+        
         chosenStashes = data;
 
         chosenModalOpen = true;
