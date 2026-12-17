@@ -1,5 +1,5 @@
 <script>
-    import { getCaptures } from "#lib/api.svelte.js";
+    import { getCaptures, addCapture, deleteCapture } from "#lib/api.svelte.js";
     import { makeHTTPrequest, user, appDescriptions, pickDescription } from "pebble-shared";
     import { 
         Background, Button, Title, Card, Input, Timestamp, Text,
@@ -10,45 +10,6 @@
     let deleteModalOpen = $state(false);
     let captureToDelete = $state(null);
 
-    async function createCapture(){
-        if(captureInput === ""){
-            toast.info("Capture cannot be empty")
-            return;
-        };
-
-        try{
-            const data = await makeHTTPrequest({
-                method: "POST", body: {body: captureInput}, 
-                headers: {"Content-Type": "application/json"}, url: "captures/"
-            });
-
-            user.captures.unshift(data);
-
-            captureInput = "";
-            toast.success("Created capture!");
-        }catch(error){
-            toast.error(`Failed to make capture: ${error}`);
-        };
-    };
-
-    async function deleteCapture(){
-        try{
-            const data = await makeHTTPrequest({
-                method: "DELETE", body: {}, 
-                headers: {}, url: `captures/${captureToDelete.id}`
-            });
-
-            user.captures.splice(user.captures.indexOf(captureToDelete), 1);
-
-            toast.info("Deleted capture");
-        }catch(error){
-            toast.error(`Failed to delete capture: ${error}`);
-        }finally{
-            captureToDelete = null;
-            deleteModalOpen = false;
-        }
-    };
-
     async function copyText(capture){
         try{
             await navigator.clipboard.writeText(capture.body);
@@ -57,11 +18,6 @@
             toast.error(`Failed to copy text: ${error}`)
         };
     }; 
-
-    function openDeleteModal(capture){
-        captureToDelete = capture;
-        deleteModalOpen = true;
-    };
 </script>
 
 <Background center={false}>
@@ -82,7 +38,7 @@
                     <Button icon="build-outline" onclick={() => {}}>
                         Application
                     </Button>
-                    <Button icon="add-outline" onclick={() => {createCapture()}}>
+                    <Button icon="add-outline" onclick={async () => {await addCapture(captureInput); captureInput = "";}}>
                         Add Capture
                     </Button>
                 </Row>
@@ -114,7 +70,7 @@
                             size="sm" 
                             variant="danger" 
                             icon="trash-outline"
-                            onclick={() => (openDeleteModal(capture))}
+                            onclick={() => {captureToDelete = capture; deleteModalOpen = true;}}
                         >
                             Delete
                         </Button>
@@ -135,7 +91,7 @@
         <Button variant="ghost" onclick={() => (deleteModalOpen = false)}>
             Cancel
         </Button>
-        <Button variant="danger" onclick={() => deleteCapture()}>
+        <Button variant="danger" onclick={async () => {deleteCapture(captureToDelete); deleteModalOpen = false;}}>
             Delete
         </Button>
     {/snippet}
