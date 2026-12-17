@@ -30,3 +30,11 @@ export const headerPresets = {
         "Content-Type": "application/x-www-form-urlencoded"
     }
 }
+
+export const requestPresets = {
+    get: "GET",
+    post: "POST",
+    patch: "PATCH",
+    put: "PUT",
+    delete: "DELETE"
+}
