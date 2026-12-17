@@ -1,6 +1,9 @@
 <script>
     import { getCaptures, addCapture, deleteCapture } from "#lib/api.svelte.js";
-    import { makeHTTPrequest, user, appDescriptions, pickDescription } from "pebble-shared";
+    import { 
+        makeHTTPrequest, user, appDescriptions, 
+        pickDescription, copyTextToClipboard 
+    } from "pebble-shared";
     import { 
         Background, Button, Title, Card, Input, Timestamp, Text,
         toast, Modal, Stack, Row, PageHeader, Container
@@ -9,15 +12,6 @@
     let captureInput = $state("");
     let deleteModalOpen = $state(false);
     let captureToDelete = $state(null);
-
-    async function copyText(capture){
-        try{
-            await navigator.clipboard.writeText(capture.body);
-            toast.info("Copied to clipboard!")
-        }catch(error){
-            toast.error(`Failed to copy text: ${error}`)
-        };
-    }; 
 </script>
 
 <Background center={false}>
@@ -62,7 +56,7 @@
                             size="sm" 
                             variant="ghost" 
                             icon="copy-outline"
-                            onclick={() => copyText(capture)}
+                            onclick={async () => {await copyTextToClipboard(capture.body)}}
                         >
                             Copy
                         </Button>
