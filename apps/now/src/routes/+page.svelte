@@ -212,8 +212,8 @@
                     : "danger"}
             >Paused</Badge>
         </Row>
-        {#if sessionType === Sessions.COUNTDOWN}
-            <Card>
+        <Card>
+            {#if sessionType === Sessions.COUNTDOWN}
                 <Row justify="evenly" stackOnMobile={false}>
                     {#if !sessionStarted}
                         <Button onclick={() => countdownMinutes++}>
@@ -229,22 +229,15 @@
                         </Button>
                     {/if}
                 </Row>
-                <Text text={
-                    sessionStarted? 
-                        newSessionTitle === ""? "No title" : newSessionTitle
-                    : ""
-                } align="center"/>
-            </Card>
-        {:else if sessionType === Sessions.TIMER}
-            <Card>
+            {:else if sessionType === Sessions.TIMER}
                 <Title text={formattedTime}/>
-                <Text text={
-                    sessionStarted? 
-                        newSessionTitle === ""? "No title" : newSessionTitle
-                    : ""
-                } align="center"/>
-            </Card>
-        {/if}
+            {/if}
+            <Text text={
+                sessionStarted? 
+                    newSessionTitle === ""? "No title" : newSessionTitle
+                : ""
+            } align="center"/>
+        </Card>
         <Row gap="sm" stackOnMobile={false}>
             <IconButton
                 icon={playButtonIcon}
