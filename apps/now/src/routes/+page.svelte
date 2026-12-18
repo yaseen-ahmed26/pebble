@@ -9,6 +9,7 @@
     } from "pebble-shared";
     import { Timer } from "easytimer.js";
     import { user } from "pebble-shared";
+    import { addSession } from "#lib/api.svelte.js";
     
     const timer = new Timer();
     timer.addEventListener("secondsUpdated", updateFormatted)
@@ -154,10 +155,18 @@
         updateFormatted();
     };
 
-    function clearSession(){
+    async function clearSession(){
+        await addSession(
+            newSessionTitle,
+            newSessionSummary,
+            startedAt, endedAt,
+            newSessionPauseHistory
+        );
+
         newSessionTitle = "";
         newSessionPauseTitle = "";
         newSessionPauseHistory = [];
+        newSessionSummary = "";
     }
 
     function updateFormatted(){
