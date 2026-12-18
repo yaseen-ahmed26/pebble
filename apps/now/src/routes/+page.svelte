@@ -8,6 +8,7 @@
         pickDescription, appDescriptions
     } from "pebble-shared";
     import { Timer } from "easytimer.js";
+    import { user } from "pebble-shared";
     
     const timer = new Timer();
     timer.addEventListener("secondsUpdated", updateFormatted)
@@ -21,7 +22,8 @@
         PAUSE: "pause",
         START: "start",
         RESET: "reset",
-        END: "end"
+        END: "end",
+        HISTORY: "history"
     });
 
     const modalPresets = {
@@ -44,12 +46,15 @@
             title: "Now Ended",
             description: "Now complete",
             continueButtonText: "Save"
+        },
+        history: {
+            title: "Now History",
+            description: "Your previous history.",
+            continueButtonText: "Close"
         }
     };
 
     let sessionType = $state(Sessions.TIMER);
-    let historyModalOpen = $state(false);
-    let startModalOpen = $state(false);
     
     let modalOpen = $state(false);
     let modalAction = $state(ModalActions.PAUSE);
@@ -95,7 +100,7 @@
     ]);
 
     const nav = [
-        {label: "History", onclick: () => historyModalOpen = true, icon: "briefcase-outline"}    
+        {label: "History", onclick: () => {modalOpen = true; modalAction = ModalActions.HISTORY}, icon: "briefcase-outline"}    
     ];
 
     async function startSession(){
@@ -310,6 +315,21 @@
             variant="ghost"
             clearable
         />
+    {:else if modalAction === ModalActions.HISTORY}
+        {#each user.sessions as session}
+            <Card>
+                <Stack gap="sm" align="center">
+                    <Text text={session.title}/>
+                    <Text text={session.body}/>
+                    <Row>
+                        <Timestamp format="time" date={session.started_at} prefix="Started: "/>
+                        <Text text="•"/>
+                        <Timestamp format="time" date={session.ended_at} prefix="Ended: "/>
+                    </Row>
+                    <Timestamp variant="primary" format="date" date={session.created_at}/>
+                </Stack>
+            </Card>
+        {/each}
     {/if}
 
     {#snippet footer()}
