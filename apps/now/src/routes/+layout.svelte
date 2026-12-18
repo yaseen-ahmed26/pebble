@@ -5,6 +5,7 @@
 	import { Background, Toaster, Title } from 'pebble-ui';
 	import { page } from '$app/state';
 	import { user, automaticLogin } from 'pebble-shared';
+	import { getSessions } from '#lib/api.svelte.js';
 
 	let { children } = $props();
 
@@ -18,11 +19,14 @@
 		if(import.meta.env.PROD){
 			try{
 				await automaticLogin();
+				await getSessions();
 			}catch(error){
 				window.location.replace(
 					"https://home.snowstrix.com"
 				);
 			};
+		}else{
+			await getSessions();
 		};
 	});
 </script>
