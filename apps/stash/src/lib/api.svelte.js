@@ -17,7 +17,7 @@ export async function getStashes(){
 
         user.stashes = data;
 
-        toast.success("Retrieved captures!");
+        toast.success("Retrieved Stashes!");
     }catch(error){
         toast.error(`Fail to retrieve stashes: ${error}`);
     };
