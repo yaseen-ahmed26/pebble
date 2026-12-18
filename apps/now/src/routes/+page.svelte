@@ -21,8 +21,7 @@
         PAUSE: "pause",
         START: "start",
         RESET: "reset",
-        END: "end",
-        COUNTDOWN_END: "countdown_end"
+        END: "end"
     });
 
     const modalPresets = {
@@ -33,7 +32,7 @@
         },
         start: {
             title: "Start Now",
-            description: "Enter the session title.",
+            description: "Enter the Now title.",
             continueButtonText: "Start"
         },
         reset: {
@@ -42,13 +41,8 @@
             continueButtonText: "Confirm"
         },
         end: {
-            title: "Now Ended (Timer)",
-            description: "You ended the Now.",
-            continueButtonText: "Save"
-        },
-        countdown_end: {
-            title: "Now Completed (Countdown)",
-            description: "You finished the Now!",
+            title: "Now Ended",
+            description: "Now complete",
             continueButtonText: "Save"
         }
     };
@@ -149,10 +143,8 @@
 
         endedAt = new Date();
 
-        if(!preventModal){
-            modalOpen = true;
-            modalAction = sessionType === Sessions.TIMER? ModalActions.END : ModalActions.COUNTDOWN_END;    
-        };
+        modalOpen = true;
+        modalAction = ModalActions.END
 
         updateFormatted();
     };
@@ -176,7 +168,6 @@
                 startSession();
                 break;
             case ModalActions.END:
-            case ModalActions.COUNTDOWN_END:
                 clearSession();
                 break;
             default: console.log(`${modalAction} has no case.`);
@@ -309,17 +300,6 @@
             clearable
         />
     {:else if modalAction === ModalActions.END}
-        <Timestamp format="time" date={startedAt} prefix="Started at: "/>
-        <Timestamp format="time" date={endedAt} prefix="Ended at: "/>
-        <Text text={`You paused ${newSessionPauseHistory.length} time${newSessionPauseHistory.length == 1? "" : "s"}!`}/>
-        <Input
-            bind:value={newSessionSummary}
-            label="Summary"
-            icon="text-outline" 
-            variant="ghost"
-            clearable
-        />
-    {:else if modalAction === ModalActions.COUNTDOWN_END}
         <Timestamp format="time" date={startedAt} prefix="Started at: "/>
         <Timestamp format="time" date={endedAt} prefix="Ended at: "/>
         <Text text={`You paused ${newSessionPauseHistory.length} time${newSessionPauseHistory.length == 1? "" : "s"}!`}/>
