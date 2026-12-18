@@ -7,6 +7,7 @@
         "dev:stash": "pnpm --filter stash dev",
         "dev:decide": "pnpm --filter decide dev",
         "dev:now": "pnpm --filter now dev",
+        "dev:website": "pnpm --filter website dev",
         "dev:home": "pnpm --filter home dev",
         "build:packages": "pnpm --filter './packages/*' run prepare",
         "build:all": "pnpm --filter './apps/*' build"

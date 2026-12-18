@@ -2,7 +2,8 @@
     import {
         Background, PageHeader, Card, Stack, Timestamp,
         Tabs, Header, Title, Row, Button, IconButton, Modal,
-        Input, Text, Grid, Container, Divider, Badge
+        Input, Text, Grid, Container, Divider, Badge,
+        ScrollArea
     } from "pebble-ui";
     import {
         pickDescription, appDescriptions
@@ -325,20 +326,22 @@
             clearable
         />
     {:else if modalAction === ModalActions.HISTORY}
-        {#each user.sessions as session}
-            <Card>
-                <Stack gap="sm" align="center">
-                    <Text text={session.title}/>
-                    <Text text={session.body}/>
-                    <Row>
-                        <Timestamp format="time" date={session.started_at} prefix="Started: "/>
-                        <Text text="•"/>
-                        <Timestamp format="time" date={session.ended_at} prefix="Ended: "/>
-                    </Row>
-                    <Timestamp variant="primary" format="date" date={session.created_at}/>
-                </Stack>
-            </Card>
-        {/each}
+        <ScrollArea>
+            {#each user.sessions as session}
+                <Card variant="ghost">
+                    <Stack gap="sm" align="center">
+                        <Text text={session.title}/>
+                        <Text text={session.body}/>
+                        <Row>
+                            <Timestamp format="time" date={session.started_at} prefix="Started: "/>
+                            <Text text="•"/>
+                            <Timestamp format="time" date={session.ended_at} prefix="Ended: "/>
+                        </Row>
+                        <Timestamp variant="primary" format="date" date={session.created_at}/>
+                    </Stack>
+                </Card>
+            {/each}
+        </ScrollArea>
     {/if}
 
     {#snippet footer()}
