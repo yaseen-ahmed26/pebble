@@ -28,5 +28,6 @@ export {default as Slider} from "./slider.svelte";
 export {default as Link} from "./link.svelte";
 export {default as ScrollArea} from "./scroll_area.svelte";
 export {default as IconButton} from "./icon_button.svelte";
+export {default as Image} from "./image.svelte";
 
 export {toast} from "./toast.svelte.js"
