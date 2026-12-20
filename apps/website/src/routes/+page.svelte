@@ -55,6 +55,10 @@
     <Header items={nav}/>
 
     <Stack gap="xl">
+        <PageHeader
+            title="Pebble"
+            description="Why have 1 big rock when you can have small rocks?"
+        />
         <Card size="xl">
             <Row wrap={false}>
                 <Stack>
