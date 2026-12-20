@@ -3,10 +3,7 @@
 
     import { 
         Background, Card, Image, Text, Row, Carousel, Header,
-        Stack, Title, Expandable, Button,
-
-        toast
-
+        Stack, Title, Expandable, Button, Footer, toast, PageHeader
     } from "pebble-ui";
 
     const images = [
@@ -57,7 +54,7 @@
 <Background>
     <Header items={nav}/>
 
-    <Stack>
+    <Stack gap="xl">
         <Card size="xl">
             <Row wrap={false}>
                 <Stack>
@@ -71,7 +68,7 @@
                             toast.error("Bribery is against my Terms of Use. Would you like to try something else?")
                         }}
                     >
-                        Give money
+                        Give Money: Part 1
                     </Button>
                 </Stack>
 
@@ -102,7 +99,7 @@
                             toast.error("Repeated attempts of breaking the Terms of Use violates our Terms & Conditions. Please refrain from any further attempts.")
                         }}
                     >
-                        Give money
+                        Give Money: Part 2
                     </Button>
                 </Stack>
             </Row>
@@ -139,4 +136,13 @@
             {/each}
         </Card>
     </Stack>
+    <Footer
+        variant="transparent"
+        brand="Pebble"
+        description="Committed to bringing you quality jokes. Yes, this is a joke website, it's not real. But the part about my beloved Ethan Winters was not."
+        copyright={`© ${new Date().getFullYear()} Snowstrix`}
+        links={[
+            {label: "Terms & Conditions", href: "/tcs"},
+        ]}
+    />
 </Background>
