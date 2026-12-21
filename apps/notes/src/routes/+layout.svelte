@@ -3,9 +3,9 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { getNotes } from '#lib/api.svelte.js';
 	import { onMount } from 'svelte';
-	import { Title, Toaster, Background } from 'pebble-ui';
+	import { Title, Toaster, Background, toast } from 'pebble-ui';
 	import { page } from '$app/state';
-  	import { automaticLogin, user } from 'pebble-shared';
+  	import { automaticLogin, user, setToasty } from 'pebble-shared';
 
 	let { children } = $props();
 
@@ -17,6 +17,8 @@
     let pageTitle = $derived(titles[page.url.pathname]);
 
 	onMount(async () => {
+		setToasty(toast);
+
 		if(import.meta.env.PROD){
 			try{
 				await automaticLogin();

@@ -1,24 +1,112 @@
 <script>
-    import { user, pickDescription, appDescriptions } from "pebble-shared";
-    import { Background, Button, Title } from "pebble-ui";
+    import {
+        Background, Stack, PageHeader, Input, Container, Card,
+        Text, Badge, Grid, Timestamp, Row, IconButton, Modal,
+        Multiselect, Button, Header, Footer
+    } from "pebble-ui";
+    import {
+        appDescriptions, pickDescription, user, copyTextToClipboard
+    } from "pebble-shared";
+
+    const nav = [
+        { label: "Add", onclick: (() => {}), icon: "add-outline" }
+    ];
+
+    let searchQuery = $state("");
+
+    let visibleNotes = $derived(user.notes.filter((e) => {
+        return e.title.toLowerCase().includes(searchQuery);
+    }).sort((a) => {return a.pinned}).reverse());
 </script>
 
-<Background>
-    <div class="mx-auto w-full max-w-xl text-center">
-        <Title>Hello {user.account?.username ?? "there"}!</Title>
+<Background center={false}>
+    <Header items={nav} />
 
-        <p class="mt-3 text-sm leading-relaxed text-neutral-400 sm:mt-4 sm:text-base">
-            {pickDescription(appDescriptions.notes)}
-        </p>
-
-        <div class="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-4">
-            <Button variant="primary" href="/select" icon="document-text-outline" class="w-full sm:w-auto">
-                View Notes
-            </Button>
-
-            <Button href="/add?mode=add" icon="add-outline" class="w-full sm:w-auto">
-                Add Note
-            </Button>
-        </div>
-    </div>
+    <Stack gap="lg">
+        <PageHeader
+            title="Pebble Notes"
+            description={pickDescription(appDescriptions.notes)}
+            size="md"
+        />
+        <Container size="sm">
+            <Input
+                bind:value={searchQuery}
+                placeholder="Search Notes"
+                icon="search-outline"
+            />
+        </Container>
+        <Container size="3xl">
+            <Grid gap="sm">
+                {#each visibleNotes as note}
+                    <Card>
+                        <Stack gap="xs">
+                            <Text 
+                                text={note.title}
+                                variant="purple"
+                                align="center"
+                                size="lg"
+                                truncate
+                            />
+                            <Text 
+                                text={note.body}
+                                variant="purple"
+                                align="center"
+                                truncate
+                            />
+                        </Stack>
+                        <Stack gap="sm">
+                            <Row justify="center" stackOnMobile={false}>
+                                <Timestamp 
+                                    date={note.created_at}
+                                    format="datetime"
+                                    prefix="Created: "
+                                    size="xs"
+                                />
+                            </Row>
+                            <Row justify="center" gap="xs" stackOnMobile={false}>
+                                <IconButton
+                                    icon="copy-outline"
+                                    size="sm"
+                                    onclick={() => {copyTextToClipboard(note.body)}}
+                                />
+                                <IconButton
+                                    icon="pencil-outline"
+                                    size="sm"
+                                    onclick={() => {}}
+                                />
+                                <IconButton
+                                    icon="documents-outline"
+                                    size="sm"
+                                    onclick={() => {}}
+                                />
+                                <IconButton
+                                    icon="trash-outline"
+                                    size="sm"
+                                    variant="danger"
+                                    onclick={() => {}}
+                                />
+                            </Row>
+                            <Row gap="sm" justify="center" stackOnMobile={false}>
+                                {#if note.pinned}
+                                    <Badge
+                                        icon="pin-outline"
+                                        variant="success"
+                                        pill
+                                        size="sm"
+                                    />
+                                {/if}
+                                {#each note.tags as tag}
+                                    <Badge
+                                        text={tag}
+                                        size="sm"
+                                    />
+                                {/each}
+                            </Row>
+                        </Stack>
+                    </Card>
+                {/each}
+            </Grid>
+        </Container>
+    </Stack>
+    <Footer copyright="© Snowstrix Studios" variant="transparent"/>
 </Background>
