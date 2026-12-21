@@ -12,7 +12,7 @@
         siYoutube, siReddit
     } from "simple-icons";
     import {
-        pickDescription, appDescriptions, user
+        pickDescription, appDescriptions, user, copyTextToClipboard
     } from "pebble-shared"
     import { addStash, deleteStash, pickStash } from "#lib/api.svelte.js"
 
@@ -58,9 +58,6 @@
         newStashLength = 0;
     };
 
-    async function copyText(){
-
-    };
     async function makeDeleteRequest(title, id){
         await deleteStash(
             title, id
@@ -134,7 +131,7 @@
                             <IconButton
                                 icon="copy-outline"
                                 variant="purple"
-                                onclick={copyText}
+                                onclick={() => {copyTextToClipboard(item.body)}}
                             />
                             <IconButton
                                 icon="trash-outline"
