@@ -11,8 +11,6 @@ export async function getNotes(){
         });
 
         user.notes = data;
-
-        console.log(data)
     }catch(error){
         console.log(error.message);
     };
