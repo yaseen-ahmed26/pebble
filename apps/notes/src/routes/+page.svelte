@@ -7,9 +7,10 @@
     import {
         appDescriptions, pickDescription, user, copyTextToClipboard
     } from "pebble-shared";
+    import { goto } from "$app/navigation";
 
     const nav = [
-        { label: "Add", onclick: (() => {}), icon: "add-outline" }
+        { label: "Add", onclick: (() => {goto("/note?mode=add")}), icon: "add-outline" }
     ];
 
     let searchQuery = $state("");
@@ -72,12 +73,12 @@
                                 <IconButton
                                     icon="pencil-outline"
                                     size="sm"
-                                    onclick={() => {}}
+                                    onclick={() => {goto(`/note?mode=edit&id=${note.id}`)}}
                                 />
                                 <IconButton
                                     icon="documents-outline"
                                     size="sm"
-                                    onclick={() => {}}
+                                    onclick={() => {goto(`/note?mode=duplicate&id=${note.id}`)}}
                                 />
                                 <IconButton
                                     icon="trash-outline"
