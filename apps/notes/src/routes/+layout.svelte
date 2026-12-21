@@ -19,11 +19,14 @@
 		if(import.meta.env.PROD){
 			try{
 				await automaticLogin();
+				await getNotes();
 			}catch(error){
 				window.location.replace(
 					"https://home.snowstrix.com"
 				);
 			};
+		}else{
+			await getNotes();
 		};
 	});
 </script>
