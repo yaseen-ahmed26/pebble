@@ -1,6 +1,5 @@
 <script>
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import { getCaptures } from '#lib/api.svelte.js';
 	import { onMount } from 'svelte';
 	import { Background, Toaster, Title, toast } from 'pebble-ui';
@@ -32,7 +31,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<title>{pageTitle}</title>
 </svelte:head>
 
 <Toaster/>

@@ -36,7 +36,7 @@
     <div class="pointer-events-none absolute inset-0 {(styles[style] ?? styles.purple).gridV} bg-size-[36px_36px] mask-[radial-gradient(ellipse_50%_50%_at_center,black_20%,transparent_100%)]"></div>
     <div class="pointer-events-none absolute inset-0 {(styles[style] ?? styles.purple).gridH} bg-size-[36px_36px] mask-[radial-gradient(ellipse_50%_50%_at_center,black_20%,transparent_100%)]"></div>
 
-    <div class="relative z-20">
+    <div class="relative z-20 w-full">
         {#if children}
             {@render children()}
         {/if}

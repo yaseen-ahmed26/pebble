@@ -8,10 +8,11 @@
 	let { children } = $props();
 
 	const titles = {
-    	"/": "Options • Pebble Home",
-        "/login": "Login • Pebble Home",
-        "/register": "Register • Pebble Home",
+    	"/": "Options • Home",
+        "/login": "Login • Home",
+        "/register": "Register • Home",
         "/home": "Pebble Home",
+		"/account": "Account • Home",
     };
 
     let pageTitle = $derived(titles[page.url.pathname]);
@@ -26,6 +27,10 @@
 		};
 	});
 </script>
+
+<svelte:head>
+	<title>{pageTitle}</title>
+</svelte:head>
 
 <Toaster/>
 {@render children()}

@@ -10,7 +10,8 @@
 	let { children } = $props();
 
 	const titles = {
-    	"/": "Notes • Pebble",
+    	"/": "Pebble Notes",
+		"/add": "Add • Notes"
     };
 
     let pageTitle = $derived(titles[page.url.pathname]);
@@ -32,7 +33,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<title>{pageTitle}</title>
 </svelte:head>
 
 <Toaster/>
