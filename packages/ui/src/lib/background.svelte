@@ -1,20 +1,42 @@
-<script>
+<script lang="ts">
+    import type { Snippet } from "svelte";
+
+    interface Props {
+        style?: keyof typeof styles;
+        center?: boolean;
+        class?: string;
+        children?: Snippet;
+    }
+
     let {
+        style = "purple",
         center = true,
         class: className = "",
         children = undefined
-    } = $props();
+    }: Props = $props();
+
+    const styles = {
+        purple: {
+            glow: "bg-purple-700/65",
+            gridH: "bg-[linear-gradient(to_bottom,#a855f71a_1px,transparent_1px)]",
+            gridV: "bg-[linear-gradient(to_right,#a855f71a_1px,transparent_1px)]"
+        },
+        blue: {
+            glow: "bg-blue-700/65",
+            gridH: "bg-[linear-gradient(to_bottom,#3b82f61a_1px,transparent_1px)]",
+            gridV: "bg-[linear-gradient(to_right,#3b82f61a_1px,transparent_1px)]"
+        }
+    };
 </script>
 
-<section
-    class="relative flex min-h-dvh flex-col overflow-hidden bg-neutral-950 px-4 py-6 text-white selection:bg-purple-500 selection:text-white sm:px-6 {center
-        ? 'items-center justify-center sm:py-12'
-        : 'justify-start sm:pt-24 sm:pb-12'} {className}"
+<section 
+    class="relative bg-neutral-950 min-h-dvh text-white px-8 py-8 flex flex-col items-center {center? "justify-center" : "justify-start"} {className}"
 >
-    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#a855f712_1px,transparent_1px),linear-gradient(to_bottom,#a855f712_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_50%,#000_65%,transparent_100%)] sm:bg-[size:36px_36px]"></div>
-    <div class="pointer-events-none absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/25 blur-[110px] sm:h-80 sm:w-80 sm:blur-[130px]"></div>
+    <div class="pointer-events-none absolute z-10 w-64 h-64 {(styles[style] ?? styles.purple).glow} rounded-full blur-[110px] top-1/2 -translate-x-1/2 left-1/2 -translate-y-1/2"></div>
+    <div class="pointer-events-none absolute inset-0 {(styles[style] ?? styles.purple).gridV} bg-size-[36px_36px] mask-[radial-gradient(ellipse_50%_50%_at_center,black_20%,transparent_100%)]"></div>
+    <div class="pointer-events-none absolute inset-0 {(styles[style] ?? styles.purple).gridH} bg-size-[36px_36px] mask-[radial-gradient(ellipse_50%_50%_at_center,black_20%,transparent_100%)]"></div>
 
-    <div class="relative z-10 w-full {center ? 'my-auto' : 'flex-1'}">
+    <div class="relative z-20">
         {#if children}
             {@render children()}
         {/if}
