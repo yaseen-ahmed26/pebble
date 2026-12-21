@@ -15,24 +15,17 @@
         links = [],
         copyright = "",
         size = "6xl",
-        variant = "default",
         class: className = "",
         children = undefined,
         ...rest
     } = $props();
-
-    const variants = {
-        default: "bg-neutral-900/75 border-purple-500/20",
-        glass: "bg-white/5 backdrop-blur-xl border-white/10",
-        transparent: "bg-transparent border-neutral-800"
-    };
 </script>
 
 <footer
     class="
-        w-full border-t
+        w-full
         px-4 py-8 sm:px-6
-        {variants[variant] ?? variants.default}
+        bg-transparent
         {className}
     "
     {...rest}
