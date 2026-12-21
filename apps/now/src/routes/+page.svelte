@@ -204,11 +204,15 @@
             full
         />
         <Row gap="sm" stackOnMobile={false}>
-            <Badge 
+            <Badge
+                size="sm"
+                text="Active"
                 icon={sessionStarted? "checkmark-circle-outline" : "close-circle-outline"}
                 variant={sessionStarted? "success" : "danger"}
-            >Started</Badge>
-            <Badge 
+            />
+            <Badge
+                size="sm"
+                text="Paused"
                 icon={
                     sessionStarted? 
                         sessionPaused? "checkmark-circle-outline" : "close-circle-outline"
@@ -216,11 +220,11 @@
                 variant={sessionStarted? 
                         sessionPaused? "warning" : "success"
                     : "danger"}
-            >Paused</Badge>
+            />
         </Row>
         <Card>
             {#if sessionType === Sessions.COUNTDOWN}
-                <Row justify="evenly" stackOnMobile={false}>
+                <Row justify="evenly">
                     {#if !sessionStarted}
                         <Button onclick={() => countdownMinutes++}>
                             +
