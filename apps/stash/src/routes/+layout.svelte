@@ -24,6 +24,8 @@
 					"https://home.snowstrix.com"
 				);
 			};
+		}else{
+			await getStashes();
 		}
 	});
 </script>

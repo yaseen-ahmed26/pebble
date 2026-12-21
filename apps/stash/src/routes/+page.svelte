@@ -120,14 +120,10 @@
                             <p></p>
                         
                             <Row gap="sm" stackOnMobile={false}>
-                                {#if item.brand}
-                                    <Badge>
-                                        <Icon logo={icons[item.brand] ?? siReddit} color="white" size="sm"/>
-                                    </Badge>
-                                {/if}
-                                <Badge>
-                                    {item.tag}
-                                </Badge>
+                                <Badge
+                                    text={item.tag}
+                                    size="sm"
+                                />
                                 <Timestamp date={item.created_at}/>
                             </Row>  
                         </Stack>  
