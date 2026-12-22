@@ -49,6 +49,10 @@
     };
 
     function addTag(){
+        if(tagInput === ""){
+            return;
+        };
+
         if (!noteTags.includes(tagInput.trim())) {
             noteTags = [...noteTags, tagInput.trim()];
         };
