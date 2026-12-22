@@ -8,10 +8,14 @@
         appDescriptions, pickDescription, user, copyTextToClipboard
     } from "pebble-shared";
     import { goto } from "$app/navigation";
+    import { deleteNote } from "#lib/api.svelte.js";
 
     const nav = [
         { label: "Add", onclick: (() => {goto("/note?mode=add")}), icon: "add-outline" }
     ];
+
+    let modalOpen = $state(false);
+    let noteToDelete = $state(null);
 
     let searchQuery = $state("");
 
@@ -84,7 +88,7 @@
                                     icon="trash-outline"
                                     size="sm"
                                     variant="danger"
-                                    onclick={() => {}}
+                                    onclick={() => {modalOpen = true; noteToDelete = note;}}
                                 />
                             </Row>
                             <Row gap="sm" justify="center" stackOnMobile={false}>
@@ -111,3 +115,22 @@
     </Stack>
     <Footer copyright="© Snowstrix Studios" variant="transparent"/>
 </Background>
+
+<Modal
+    bind:open={modalOpen}
+    title="Delete Note"
+    subtitle="Are you sure you want to delete this Note?"
+>
+    {#snippet footer()}
+        <Button variant="default" onclick={() => modalOpen = false}>
+            Cancel
+        </Button>
+        <Button variant="danger" onclick={() => {
+            modalOpen = false;
+            deleteNote(noteToDelete);
+            noteToDelete = null;
+        }}>
+            Delete
+        </Button>
+    {/snippet}
+</Modal>
