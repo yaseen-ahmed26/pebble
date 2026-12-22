@@ -300,6 +300,7 @@
     bind:open={modalOpen}
     title={modalPresets[modalAction].title}
     subtitle={modalPresets[modalAction].description}
+    closeOnBackdrop={false}
 >
     {#if modalAction === ModalActions.START}
         <Input
@@ -349,9 +350,11 @@
     {/if}
 
     {#snippet footer()}
-        <Button variant="default" onclick={() => modalOpen = false}>
-            Cancel
-        </Button>
+        {#if modalAction !== ModalActions.END && modalAction !== ModalActions.HISTORY}
+            <Button variant="default" onclick={() => modalOpen = false}>
+                Cancel
+            </Button>
+        {/if}
         <Button variant="primary" onclick={() => {
             modalOpen = false;
             executeModalAction();
