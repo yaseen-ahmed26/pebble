@@ -29,10 +29,10 @@
         return e.id === Number(noteID)
     }));
 
-    let noteTitle = $derived(note === null? "" : note.title);
-    let noteBody = $derived(note === null? "" : note.body);
-    let notePinned = $derived(note === null? false : note.pinned);
-    let noteTags = $derived(note === null? [] : note.tags)
+    let noteTitle = $derived(note?.title ?? "");
+    let noteBody = $derived(note?.body ?? "");
+    let notePinned = $derived(note?.pinned ?? false);
+    let noteTags = $derived(note?.tags ?? [])
 
     let tagInput = $derived("");
 
