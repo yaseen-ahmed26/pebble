@@ -26,7 +26,7 @@
     let searchQuery = $state("");
 
     let visibleNotes = $derived(user.notes.filter((e) => {
-        return e.title.toLowerCase().includes(searchQuery);
+        return e.title.toLowerCase().includes(searchQuery.toLowerCase());
     }).sort((a) => {return a.pinned}).reverse());
 </script>
 
