@@ -50,7 +50,7 @@
     };
 
     function addTag(){
-        if(tagInput === ""){
+        if(tagInput.trim() === ""){
             return;
         };
 
