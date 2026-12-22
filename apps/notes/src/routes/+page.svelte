@@ -27,7 +27,7 @@
 
     let visibleNotes = $derived(user.notes.filter((e) => {
         return e.title.toLowerCase().includes(searchQuery.toLowerCase());
-    }).sort((a) => {return a.pinned}).reverse());
+    }).sort((a, b) => {return Number(a.pinned) - Number(b.pinned)}).reverse());
 </script>
 
 <Background center={false}>
