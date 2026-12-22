@@ -2,7 +2,10 @@
     import {
         Background, Stack, PageHeader, Input, Container, Card,
         Text, Badge, Grid, Timestamp, Row, IconButton, Modal,
-        Multiselect, Button, Header, Footer
+        Multiselect, Button, Header, Footer,
+
+        ScrollArea
+
     } from "pebble-ui";
     import {
         appDescriptions, pickDescription, user, copyTextToClipboard
@@ -13,6 +16,9 @@
     const nav = [
         { label: "Add", onclick: (() => {goto("/note?mode=add")}), icon: "add-outline" }
     ];
+
+    let viewModalOpen = $state(false);
+    let noteToView = $state(null);
 
     let modalOpen = $state(false);
     let noteToDelete = $state(null);
@@ -68,7 +74,12 @@
                                     size="xs"
                                 />
                             </Row>
-                            <Row justify="center" gap="xs" stackOnMobile={false}>
+                            <Row wrap={false} justify="center" gap="xs" stackOnMobile={false}>
+                                <IconButton
+                                    icon="information-outline"
+                                    size="sm"
+                                    onclick={() => {viewModalOpen = true; noteToView = note;}}
+                                />
                                 <IconButton
                                     icon="copy-outline"
                                     size="sm"
@@ -133,6 +144,29 @@
             noteToDelete = null;
         }}>
             Delete
+        </Button>
+    {/snippet}
+</Modal>
+
+<Modal
+    bind:open={viewModalOpen}
+    title="View Note"
+>
+    <Card>
+        <Text text={noteToView.title}/>
+        <ScrollArea>
+            <Text
+                text={noteToView.body}
+            />
+        </ScrollArea>
+    </Card>
+
+    {#snippet footer()}
+        <Button variant="primary" onclick={() => {
+            viewModalOpen = false;
+            noteToView = null;
+        }}>
+            Close
         </Button>
     {/snippet}
 </Modal>
