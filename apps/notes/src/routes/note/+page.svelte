@@ -40,6 +40,7 @@
         switch(pageMode){
             case Modes.ADD:
             case Modes.DUPLICATE:
+                console.log($state.snapshot(notePinned))
                 addNote(noteTitle, noteBody, noteTags, notePinned);
                 break
             case Modes.EDIT:
@@ -76,10 +77,9 @@
             <Card size="full">
                 <Stack>
                     <Toggle
-                        checked={notePinned}
                         label="Pinned"
                         icon="pin-outline"
-                        bind:value={notePinned}
+                        bind:checked={notePinned}
                     />
                     <Input
                         label="Title"
