@@ -270,13 +270,13 @@
                 onclick={() => {
                     endSession();
                 }}
-                disabled={!sessionStarted}
+                disabled={!sessionStarted || sessionPaused}
             />
             <IconButton
                 icon="reload-outline"
                 variant="glass"
                 onclick={() => {modalOpen = true; modalAction = ModalActions.RESET}}
-                disabled={!sessionStarted}
+                disabled={!sessionStarted || sessionPaused}
             />
         </Row>
         <Container>
