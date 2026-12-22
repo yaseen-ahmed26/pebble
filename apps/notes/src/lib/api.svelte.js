@@ -1,6 +1,7 @@
 // @ts-nocheck
-import { makeHTTPrequest, user, requestPresets } from "pebble-shared";
+import { makeHTTPrequest, user, requestPresets, headerPresets } from "pebble-shared";
 import { toast } from "pebble-ui";
+import { goto } from "$app/navigation";
 
 user.notes = [];
 
@@ -13,6 +14,55 @@ export async function getNotes(){
         user.notes = data;
     }catch(error){
         console.log(error.message);
+    };
+}
+
+export async function addNote(title, body, tags, pinned){
+    let requestBody = {
+        title: title,
+        body: body,
+        pinned: pinned,
+        tags: tags
+    };
+
+    try{
+        const data = await makeHTTPrequest({
+            method: requestPresets.post, body: requestBody,
+            headers: headerPresets.contentJSON, url: "notes"
+        });
+
+        user.notes.push(data);
+
+        goto(`/note?mode=edit&id=${data.id}`);
+
+        toast.success("Created Note!");
+    }catch(error){
+        toast.error(`Failed to create Note: ${error}`);
+    };
+}
+
+export async function updateNote(title, body, tags, pinned, id){
+    let requestBody = {
+        title: title,
+        body: body,
+        pinned: pinned,
+        tags: tags
+    };
+
+    try{
+        const data = await makeHTTPrequest({
+            method: requestPresets.patch, body: requestBody,
+            headers: headerPresets.contentJSON, url: `notes/${id}` 
+        });
+
+        let index = user.notes.findIndex((e) => {
+            return e === id;
+        });
+        user.notes.splice(index, 1, data);
+
+        toast.success("Saved Note!");
+    }catch(error){
+        toast.error(`Failed to save Note: ${error}`);
     };
 }
 

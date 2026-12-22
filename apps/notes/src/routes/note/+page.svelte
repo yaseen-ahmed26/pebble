@@ -2,16 +2,14 @@
     import {
         Background, PageHeader, Stack, Header, Card, Input,
         Badge, Container, Modal, Button, Row, Footer, Toggle,
-        IconButton,
-
-        toast
-
+        IconButton, toast
     } from "pebble-ui";
     import {
         user, copyTextToClipboard
     } from "pebble-shared";
     import { page } from "$app/state";
     import { goto } from "$app/navigation";
+    import { addNote, updateNote } from "#lib/api.svelte.js";
 
     const Modes = Object.freeze({
         ADD: "add",
@@ -39,7 +37,15 @@
     let tagInput = $derived("");
 
     async function executeAction(){
-
+        switch(pageMode){
+            case Modes.ADD:
+            case Modes.DUPLICATE:
+                addNote(noteTitle, noteBody, noteTags, notePinned);
+                break
+            case Modes.EDIT:
+                updateNote(noteTitle, noteBody, noteTags, notePinned, noteID);
+                break;
+        };
     };
 
     function addTag(){
