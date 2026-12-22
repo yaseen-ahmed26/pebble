@@ -113,7 +113,9 @@
             </Grid>
         </Container>
     </Stack>
-    <Footer copyright="© Snowstrix Studios" variant="transparent"/>
+    {#if user.notes.length > 0}
+        <Footer copyright="© Snowstrix Studios" variant="transparent"/>
+    {/if}
 </Background>
 
 <Modal
