@@ -3,7 +3,11 @@
 
     import { 
         Background, Card, Image, Text, Row, Carousel, Header,
-        Stack, Title, Expandable, Button, Footer, toast, PageHeader
+        Stack, Title, Expandable, Button, Footer, toast, PageHeader,
+        Container, Link,
+
+        ScrollArea
+
     } from "pebble-ui";
 
     const images = [
@@ -49,12 +53,27 @@
             body: "Yes. AI was extensively used, should you not like it, we ask that you leave the site immediately. We do not take anti-AI hatred seriously."
         }
     ]
+
+    const newsItems = [
+        {
+            expandableTitle: "22/12/26: Q4 2026 Report",
+            expandableBody: "Our Q4 2026 financial report is now available. We are excited to continue our transparency with our users.",
+            linkhref: "/reports/2026Q4",
+            linkText: "2026 Q4 Report"
+        },
+        {
+            expandableTitle: "20/12/26: Updated Terms & Conditions",
+            expandableBody: "We have updated our T&C agreement. Please read through them before proceeding onto the website.",
+            linkhref: "/tcs",
+            linkText: "Terms & Conditions"
+        }
+    ]
 </script>
 
 <Background>
     <Header items={nav}/>
 
-    <Stack gap="xl">
+    <Stack gap="sm">
         <PageHeader
             title="Pebble"
             description="Why have 1 big rock when you can have small rocks?"
@@ -108,24 +127,57 @@
                 </Stack>
             </Row>
         </Card>
-        <Card size="xl">
-            <Text
-                size="xl"
-                variant="purple"
-                text="Images"
-                align="center"
-            />
-            <Carousel items={images}>
-                {#snippet children(item)}
-                    <Image
-                        src={item.src}
-                        label={item.label}
-                        badge={item.badge}
-                        size="lg"
+        <Container size="4xl">
+            <Row wrap={false} gap="sm" justify="center">
+                <Card size="full">
+                    <Text
+                        size="xl"
+                        variant="purple"
+                        text="Images"
+                        align="center"
                     />
-                {/snippet}
-            </Carousel>
-        </Card>
+                    <Carousel items={images}>
+                        {#snippet children(item)}
+                            <Image
+                                src={item.src}
+                                label={item.label}
+                                badge={item.badge}
+                                size="xl"
+                            />
+                        {/snippet}
+                    </Carousel>
+                </Card>
+                <Card size="full">
+                    <Text
+                        size="xl"
+                        variant="purple"
+                        text="News"
+                        align="center"
+                    />
+                    <ScrollArea height="18rem">
+                        {#each newsItems as item}
+                            <Expandable 
+                                title={item.expandableTitle}
+                                size="sm"
+                            >
+                                <Text
+                                    text={item.expandableBody}
+                                    size="sm"
+                                />
+
+                                {#if item.linkhref}
+                                    <Link
+                                        href={item.linkhref}
+                                        text={item.linkText}
+                                        size="sm"
+                                    />
+                                {/if}
+                            </Expandable>
+                        {/each}
+                    </ScrollArea> 
+                </Card>
+            </Row>
+        </Container>
         <Card size="xl">
             <Text
                 size="xl"
