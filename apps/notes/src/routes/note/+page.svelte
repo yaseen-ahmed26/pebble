@@ -90,7 +90,7 @@
                     />
                     <Input
                         label="Body"
-                        placeholder="The quick brown fox junps over the lazy dog."
+                        placeholder="The quick brown fox jumps over the lazy dog."
                         icon="text-outline"
                         clearable
                         multiline
@@ -101,9 +101,6 @@
                         <IconButton
                             icon="copy-outline"
                             onclick={() => {copyTextToClipboard(noteBody)}}
-                        />
-                        <IconButton
-                            icon="pricetag-outline"
                         />
                         <IconButton
                             icon="backspace-outline"
