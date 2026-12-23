@@ -49,7 +49,13 @@
                 break;
         };
 
-        if(noteLocked) goto("/");
+        if(noteLocked){
+            goto("/")
+        }else{
+            if(pageMode === Modes.ADD){
+                goto(`/note?mode=edit&id=${data.id}`);
+            };
+        };
     };
 
     function addTag(){

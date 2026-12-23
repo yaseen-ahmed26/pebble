@@ -34,8 +34,6 @@ export async function addNote(title, body, tags, pinned, locked){
 
         user.notes.push(data);
 
-        goto(`/note?mode=edit&id=${data.id}`);
-
         toast.success("Created Note!");
     }catch(error){
         toast.error(`Failed to create Note: ${error}`);
