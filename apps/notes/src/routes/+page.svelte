@@ -104,6 +104,14 @@
                                 />
                             </Row>
                             <Row gap="sm" justify="center" stackOnMobile={false}>
+                                {#if note.locked}
+                                    <Badge
+                                        icon="lock-closed-outline"
+                                        variant="error"
+                                        pill
+                                        size="sm"
+                                    />
+                                {/if}
                                 {#if note.pinned}
                                     <Badge
                                         icon="pin-outline"
