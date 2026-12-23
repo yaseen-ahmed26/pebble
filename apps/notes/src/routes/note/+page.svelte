@@ -23,7 +23,7 @@
 
     let searchParams = $derived(page.url.searchParams);
     let pageMode = $derived(searchParams.get("mode") ?? "add");
-    let noteID = $derived(searchParams.get("id") ?? -1); 
+    let noteID = $derived(Number(searchParams.get("id") ?? -1)); 
     
     let note = $derived(noteID === -1? null : user.notes.find((e) => {
         return e.id === Number(noteID)
@@ -42,10 +42,10 @@
             case Modes.ADD:
             case Modes.DUPLICATE:
                 console.log($state.snapshot(notePinned))
-                addNote(noteTitle, noteBody, noteTags, notePinned, noteLocked);
+                await addNote(noteTitle, noteBody, noteTags, notePinned, noteLocked);
                 break
             case Modes.EDIT:
-                updateNote(noteTitle, noteBody, noteTags, notePinned, noteLocked, noteID);
+                await updateNote(noteTitle, noteBody, noteTags, notePinned, noteLocked, noteID);
                 break;
         };
 

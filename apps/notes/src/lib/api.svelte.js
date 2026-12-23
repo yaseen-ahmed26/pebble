@@ -56,9 +56,12 @@ export async function updateNote(title, body, tags, pinned, locked, id){
         });
 
         let index = user.notes.findIndex((e) => {
-            return e === id;
+            return e.id === id;
         });
-        user.notes.splice(index, 1, data);
+        
+        if(index !== -1){
+            user.notes.splice(index, 1, data);
+        };
 
         toast.success("Saved Note!");
     }catch(error){
@@ -78,7 +81,13 @@ export async function deleteNote(note){
             headers: {}, url: `notes/${note.id}`
         });
 
-        user.notes.splice(user.notes.indexOf(note), 1);
+        let index = user.notes.findIndex((e) => {
+            return e.id === note.id;
+        });
+
+        if(index !== -1){
+            user.notes.splice(index, 1);
+        };
 
         toast.success("Successfully deleted Note!");
     }catch(error){
