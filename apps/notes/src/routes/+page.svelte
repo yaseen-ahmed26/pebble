@@ -2,10 +2,7 @@
     import {
         Background, Stack, PageHeader, Input, Container, Card,
         Text, Badge, Grid, Timestamp, Row, IconButton, Modal,
-        Multiselect, Button, Header, Footer,
-
-        ScrollArea
-
+        Multiselect, Button, Header, Footer, ScrollArea
     } from "pebble-ui";
     import {
         appDescriptions, pickDescription, user, copyTextToClipboard
@@ -168,6 +165,7 @@
                 text={noteToView.body}
             />
         </ScrollArea>
+        <Timestamp date={noteToView.updated_at} format="datetime" prefix="Updated: "/>
     </Card>
 
     {#snippet footer()}
