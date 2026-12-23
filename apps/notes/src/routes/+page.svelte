@@ -89,6 +89,7 @@
                                     icon="pencil-outline"
                                     size="sm"
                                     onclick={() => {goto(`/note?mode=edit&id=${note.id}`)}}
+                                    disabled={note.locked}
                                 />
                                 <IconButton
                                     icon="documents-outline"
