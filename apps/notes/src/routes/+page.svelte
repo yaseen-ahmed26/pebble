@@ -2,13 +2,16 @@
     import {
         Background, Stack, PageHeader, Input, Container, Card,
         Text, Badge, Grid, Timestamp, Row, IconButton, Modal,
-        Multiselect, Button, Header, Footer, ScrollArea
+        Multiselect, Button, Header, Footer, ScrollArea,
+
+        toast
+
     } from "pebble-ui";
     import {
         appDescriptions, pickDescription, user, copyTextToClipboard
     } from "pebble-shared";
     import { goto } from "$app/navigation";
-    import { deleteNote } from "#lib/api.svelte.js";
+    import { deleteNote, updateNote } from "#lib/api.svelte.js";
 
     const nav = [
         { label: "Add", onclick: (() => {goto("/note?mode=add")}), icon: "add-outline" }
@@ -25,6 +28,15 @@
     let visibleNotes = $derived(user.notes.filter((e) => {
         return e.title.toLowerCase().includes(searchQuery.toLowerCase());
     }).sort((a, b) => {return Number(a.pinned) - Number(b.pinned)}).reverse());
+
+    async function unlockNote(note){
+        await updateNote(
+            note.title, note.body, note.tags,
+            note.pinned, false, note.id
+        );
+
+        toast.success("Unlocked Note!");
+    };
 </script>
 
 <Background center={false}>
@@ -72,6 +84,20 @@
                                 />
                             </Row>
                             <Row wrap={false} justify="center" gap="xs" stackOnMobile={false}>
+                                {#if note.locked}
+                                    <IconButton
+                                        icon="lock-open-outline"
+                                        size="sm"
+                                        variant="purple"
+                                        onclick={() => {unlockNote(note);}}
+                                    />
+                                {:else}
+                                    <IconButton
+                                        icon="pencil-outline"
+                                        size="sm"
+                                        onclick={() => {goto(`/note?mode=edit&id=${note.id}`)}}
+                                    />
+                                {/if}
                                 <IconButton
                                     icon="information-outline"
                                     size="sm"
@@ -81,12 +107,6 @@
                                     icon="copy-outline"
                                     size="sm"
                                     onclick={() => {copyTextToClipboard(note.body)}}
-                                />
-                                <IconButton
-                                    icon="pencil-outline"
-                                    size="sm"
-                                    onclick={() => {goto(`/note?mode=edit&id=${note.id}`)}}
-                                    disabled={note.locked}
                                 />
                                 <IconButton
                                     icon="documents-outline"

@@ -32,7 +32,8 @@
     let noteTitle = $derived(note?.title ?? "");
     let noteBody = $derived(note?.body ?? "");
     let notePinned = $derived(note?.pinned ?? false);
-    let noteTags = $derived(note?.tags ?? [])
+    let noteTags = $derived(note?.tags ?? []);
+    let noteLocked = $derived(note?.locked ?? false);
 
     let tagInput = $derived("");
 
@@ -44,7 +45,7 @@
                 addNote(noteTitle, noteBody, noteTags, notePinned);
                 break
             case Modes.EDIT:
-                updateNote(noteTitle, noteBody, noteTags, notePinned, noteID);
+                updateNote(noteTitle, noteBody, noteTags, notePinned, noteLocked, noteID);
                 break;
         };
     };

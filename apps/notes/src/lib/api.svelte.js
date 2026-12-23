@@ -41,12 +41,13 @@ export async function addNote(title, body, tags, pinned){
     };
 }
 
-export async function updateNote(title, body, tags, pinned, id){
+export async function updateNote(title, body, tags, pinned, locked, id){
     let requestBody = {
         title: title,
         body: body,
         pinned: pinned,
-        tags: tags
+        tags: tags,
+        locked: locked
     };
 
     try{
