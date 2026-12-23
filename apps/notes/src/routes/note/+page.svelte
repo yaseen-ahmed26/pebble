@@ -21,6 +21,8 @@
         { label: "Notes", onclick: (() => {goto("/")}), icon: "document-outline" }
     ];
 
+    let modalOpen = $state(false);
+
     let searchParams = $derived(page.url.searchParams);
     let pageMode = $derived(searchParams.get("mode") ?? "add");
     let noteID = $derived(Number(searchParams.get("id") ?? -1)); 
@@ -123,12 +125,9 @@
                             onclick={() => {
                                 if(noteTitle === "" && noteBody === ""){
                                     toast.info("Nothing to clear.")
-                                    return;
+                                }else{
+                                    modalOpen = true;
                                 };
-
-                                noteTitle = ""; 
-                                noteBody = "";
-                                toast.info("Cleared Note title and body.")
                             }}
                         />
                         <IconButton
@@ -171,3 +170,24 @@
     </Stack>
     <Footer copyright="© Snowstrix Studios" variant="transparent"/>
 </Background>
+
+<Modal
+    bind:open={modalOpen}
+    title="Clear Note"
+    subtitle="Are you sure you want to clear the title and body?"
+>
+    {#snippet footer()}
+        <Button variant="default" onclick={() => modalOpen = false}>
+            Cancel
+        </Button>
+        <Button variant="danger" onclick={() => {
+            noteTitle = ""; 
+            noteBody = "";
+            toast.info("Cleared Note title and body.");
+
+            modalOpen = false;
+        }}>
+            Clear
+        </Button>
+    {/snippet}
+</Modal>
