@@ -42,12 +42,14 @@
             case Modes.ADD:
             case Modes.DUPLICATE:
                 console.log($state.snapshot(notePinned))
-                addNote(noteTitle, noteBody, noteTags, notePinned);
+                addNote(noteTitle, noteBody, noteTags, notePinned, noteLocked);
                 break
             case Modes.EDIT:
                 updateNote(noteTitle, noteBody, noteTags, notePinned, noteLocked, noteID);
                 break;
         };
+
+        if(noteLocked) goto("/");
     };
 
     function addTag(){
@@ -77,11 +79,18 @@
         <Container>
             <Card size="full">
                 <Stack>
-                    <Toggle
-                        label="Pinned"
-                        icon="pin-outline"
-                        bind:checked={notePinned}
-                    />
+                    <Row wrap={false} gap="xs">
+                        <Toggle
+                            label="Pinned"
+                            icon="pin-outline"
+                            bind:checked={notePinned}
+                        />
+                        <Toggle
+                            label="Locked"
+                            icon={noteLocked? "lock-closed-outline" : "lock-open-outline"}
+                            bind:checked={noteLocked}
+                        />
+                    </Row>
                     <Input
                         label="Title"
                         placeholder="Something interesting.."

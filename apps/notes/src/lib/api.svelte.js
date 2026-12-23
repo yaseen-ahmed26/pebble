@@ -17,12 +17,13 @@ export async function getNotes(){
     };
 }
 
-export async function addNote(title, body, tags, pinned){
+export async function addNote(title, body, tags, pinned, locked){
     let requestBody = {
         title: title,
         body: body,
         pinned: pinned,
-        tags: tags
+        tags: tags,
+        locked: locked
     };
 
     try{
