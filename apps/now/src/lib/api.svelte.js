@@ -44,3 +44,26 @@ export async function addSession(title, summary, startedAt, endedAt, pauses){
         toast.error(`Couldn't save Now: ${error}`)
     }
 };
+
+export async function deleteSession(title, id){
+    try{
+        const data = await makeHTTPrequest({
+            method: requestPresets.delete, 
+            body: {},
+            headers: {}, 
+            url: `sessions/${id}`
+        });
+
+        let index = user.sessions.findIndex((e) => {
+            return e.id === id;
+        });
+
+        if(index !== -1){
+            user.sessions.splice(index, 1);
+        };
+
+        toast.info(`Deleted Now '${title}'`);
+    }catch(error){
+        toast.error(`Couldn't delete Now: ${error}`);
+    }
+};
