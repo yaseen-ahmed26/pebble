@@ -18,14 +18,10 @@
 		setToasty(toast);
 
 		if(import.meta.env.PROD){
-			try{
-				await automaticLogin();
-				await getCaptures();
-			}catch(error){
-				window.location.replace(
-					"https://home.snowstrix.com"
-				);
-			};
+			await automaticLogin();
+			await getCaptures();
+		}else{
+			await getCaptures();
 		};
 	});
 </script>

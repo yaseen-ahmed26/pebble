@@ -16,14 +16,8 @@
 
 	onMount(async () => {
 		if(import.meta.env.PROD){
-			try{
-				await automaticLogin();
-				await getStashes();
-			}catch(error){
-				window.location.replace(
-					"https://home.snowstrix.com"
-				);
-			};
+			await automaticLogin();
+			await getStashes();
 		}else{
 			await getStashes();
 		}
