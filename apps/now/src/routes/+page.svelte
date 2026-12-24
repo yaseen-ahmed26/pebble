@@ -3,14 +3,14 @@
         Background, PageHeader, Card, Stack, Timestamp,
         Tabs, Header, Title, Row, Button, IconButton, Modal,
         Input, Text, Grid, Container, Divider, Badge,
-        ScrollArea
+        ScrollArea, Expandable
     } from "pebble-ui";
     import {
         pickDescription, appDescriptions
     } from "pebble-shared";
     import { Timer } from "easytimer.js";
     import { user } from "pebble-shared";
-    import { addSession } from "#lib/api.svelte.js";
+    import { addSession, deleteSession } from "#lib/api.svelte.js";
     
     const timer = new Timer();
     timer.addEventListener("secondsUpdated", updateFormatted)
@@ -31,7 +31,7 @@
     const modalPresets = {
         pause: {
             title: "Pause Now",
-            description: "Enter the reason. Timer is paused.",
+            description: "Enter the reason.",
             continueButtonText: "Pause"
         },
         start: {
@@ -333,18 +333,32 @@
     {:else if modalAction === ModalActions.HISTORY}
         <ScrollArea>
             {#each user.sessions as session}
-                <Card variant="ghost">
-                    <Stack gap="sm" align="center">
-                        <Text text={session.title}/>
-                        <Text text={session.body}/>
-                        <Row>
-                            <Timestamp format="time" date={session.started_at} prefix="Started: "/>
-                            <Text text="•"/>
-                            <Timestamp format="time" date={session.ended_at} prefix="Ended: "/>
+                <Expandable variant="purple" title={session.title} description={session.body}>
+                    <Stack gap="sm">
+                        <Row justify="between" stackOnMobile={false}>
+                            <Row>
+                                <Timestamp format="time" date={session.started_at} prefix="Started: "/>
+                                <Text text="•"/>
+                                <Timestamp format="time" date={session.ended_at} prefix="Ended: "/>
+                            </Row>
+                            <IconButton icon="trash-outline" variant="danger" onclick={async () => {await deleteSession(session.title, session.id); modalOpen = false;}}/>
                         </Row>
-                        <Timestamp variant="primary" format="date" date={session.created_at}/>
+                        {#if session.pauses.length > 0}
+                            <Card variant="outline">
+                                {#each session.pauses as p, i}
+                                    <Text variant="purple" text={`Pause ${i + 1}: ${p.title}`}/>
+                                    <Row stackOnMobile={false}>
+                                        <Timestamp format="time" date={p.pausedAt} prefix="Paused: "/>
+                                        <Text text="•"/>
+                                        <Timestamp format="time" date={p.resumedAt} prefix="Resumed: "/>
+                                    </Row>
+                                {/each}
+                            </Card>
+                        {:else}
+                            <Text variant="purple" align="left" size="sm" text="No pauses!"/>
+                        {/if}
                     </Stack>
-                </Card>
+                </Expandable>
             {/each}
         </ScrollArea>
     {/if}
